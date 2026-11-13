@@ -430,7 +430,7 @@ fieldset,.sheet,.cand,#sidebody>details{border-radius:var(--r)}
       <b>Tra cứu thửa đất</b>
       <span id="brandsub">chưa nạp tờ nào</span>
       <span class="mlbadge"><i>ML</i>design by 7410-Mạnh Lắm</span>
-      <small id="appver" style="color:#6d6a60;font-size:11px">v70 · 06/11/2026</small>
+      <small id="appver" style="color:#6d6a60;font-size:11px">v71 · 13/11/2026</small>
     </div>
     <div id="qbox">
       <input id="q" placeholder="Số thửa · 32: 459-470 · tên · toạ độ" spellcheck="false" autocomplete="off">
@@ -5381,6 +5381,11 @@ async function olTaiDiem(w){
    - [QĐ 08/10] đổi QĐ 06/10 "không quét cả tờ" riêng cho nguồn này: tải ô theo khung nhìn như trang .vn. */
 /* v50: chạy bằng máy chủ cục bộ cong-cu/maythu.py (127.0.0.1:8737) thì lấy ô ranh / ảnh ranh qua chính máy chủ đó, không cần trạm */
 const MAYTHU=/^(127\.0\.0\.1|localhost):8737$/.test(location.host);
+/* v71 [LỖI 13/11]: mở thẳng file .html trên máy (file://) thì fetch('du-lieu/bo-ranh.json') hỏng → không bao giờ nhận bộ ranh mới / bộ chết,
+   bản cũ giữ bộ đã bị nguồn xoá (vd. 2826 Trà Cú → 3173) nên mất ranh. Nay bản không chạy trên GitHub đọc kho thẳng từ GitHub Pages
+   (cho mọi gốc gọi, kể cả gốc null của file://) và nhắc khi GitHub có bản mới hơn. */
+const APPSO=71, KHOGH='https://hocutien.github.io/Tracuu/', OGH=/(^|\.)hocutien\.github\.io$/.test(location.host)&&/^\/Tracuu\//i.test(location.pathname);
+const KHOGOC=OGH||MAYTHU?'':KHOGH;
 const VNTRAM=MAYTHU?location.origin+'/vn':OLTRAM.replace(/\/api$/,'/vn'), VNZ=16, VNLECH=[0.715,0.21], VNBOMAX=10, VNLE=0.15, VNLEBAM=0.25, VNSONG=6, VNOMAX=600;
 /* số bộ đã biết: thu ngày 08–09/10/2026 bằng cách nút dấu trang làm (địa chỉ ô mà trang .vn tải) tại 26 huyện / thành phố của tỉnh Vĩnh Long mới
    (Trà Vinh, Vĩnh Long, Bến Tre cũ). Phạm vi là các ô đã thấy; app tự nới khi ô có thửa. */
@@ -5410,6 +5415,27 @@ const VNKHO=[{"t":"Vĩnh Long mới (Trà Vinh, Vĩnh Long, Bến Tre cũ)","d":
 /* v68: bộ nguồn đã xoá (ô trả 404 «Dataset not found») — bỏ khỏi danh sách nhớ trong máy và file bo-ranh.json cũ trên GitHub.
    [ĐÃ THỬ 15/10] 2826 (Trà Cú) bị thay bằng 3173. Bộ khác trả 404 lúc dùng thì vnBoXoa tự bỏ. */
 const VNBOXOA=new Set([2826]);
+/* v71: bản mở bằng file / chỗ khác GitHub — hỏi số phiên bản trong sw.js trên GitHub; mới hơn thì hiện dải nhắc, bấm là tải file mới về */
+function banMoi(){
+  fetch(KHOGH+'sw.js',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{
+    const m=t.match(/tcdt-v(\d+)/);const so=m?+m[1]:0;if(!(so>APPSO)||$('banmoi'))return;
+    const d=document.createElement('div');d.id='banmoi';
+    d.style.cssText='position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:99999;max-width:calc(100vw - 16px);background:#12283a;color:#fff;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.35);padding:10px 12px;font:14px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px;align-items:center';
+    const nut='min-height:44px;padding:8px 12px;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-size:14px';
+    d.innerHTML=`<span style="flex:1 1 220px">File trên máy là <b>v${APPSO}</b>, GitHub đã có <b>v${so}</b>. Bản cũ có thể thiếu ranh thửa mới.</span>`+
+      `<button type="button" id="banmoitai" style="${nut};background:#f0c419;color:#12283a">⬇ Tải file mới</button>`+
+      `<a href="${KHOGH}" target="_blank" rel="noopener" style="${nut};background:#2f6f4f;color:#fff;text-decoration:none;display:inline-flex;align-items:center">Mở bản trên mạng ↗</a>`+
+      `<button type="button" id="banmoidong" aria-label="Đóng" style="${nut};background:transparent;color:#fff;min-width:44px">✕</button>`;
+    document.body.appendChild(d);
+    $('banmoidong').onclick=()=>d.remove();
+    $('banmoitai').onclick=()=>{const b=$('banmoitai');b.disabled=true;b.textContent='Đang tải…';
+      fetch(KHOGH+'index.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(bl=>{
+        const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='TRACUUTHUADAT.html';document.body.appendChild(a);a.click();
+        setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+        d.querySelector('span').innerHTML=`Đã tải <b>TRACUUTHUADAT.html</b> (v${so}). Chép đè lên file cũ rồi mở lại.`;b.remove()})
+      .catch(()=>{b.disabled=false;b.textContent='⬇ Tải file mới';alert('Không tải được. Kiểm tra mạng hoặc bấm «Mở bản trên mạng».')})};
+  }).catch(()=>{});
+}
 let VNR={on:true,bo:VNBOMD.map(b=>({...b,b:[...b.b]})),o:new Map(),cho:[],dang:0,loi:'',tb:false};
 try{const q=JSON.parse(localStorage.getItem('vnbo')||'null');if(Array.isArray(q)){for(const b of q)vnThemBo(b.id,b.b,true);if(q.some(b=>VNBOXOA.has(+b.id)))vnLuu()}}catch(e){}
 /* VNXOATHAY: bộ chết chính máy này gặp (trạm trả «Dataset not found»), chưa có trong bo_xoa của kho → gửi kèm nút «Gửi lên kho» */
@@ -6124,13 +6150,14 @@ window.addEventListener('message',e=>{if(e.origin!=='https://guland.vn'||!e.data
 (function vnKhoi(){
   /* v48: danh sách bộ ranh đọc thêm từ du-lieu/bo-ranh.json (cùng thư mục với app trên GitHub) — thêm vùng chỉ cần thay file này.
      Không đọc được (ngoại tuyến, chưa tải file) thì vẫn dùng danh sách nạp sẵn VNBOMD. */
-  fetch('du-lieu/bo-ranh.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{
+  fetch(KHOGOC+'du-lieu/bo-ranh.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{
     if(!j||!Array.isArray(j.bo))return;let n=0;
     for(const id of j.bo_xoa||[]){vnBoXoa(id);if(VNXOATHAY.delete(+id))try{localStorage.setItem('vnxoathay',JSON.stringify([...VNXOATHAY]))}catch(e){}}   // v68: kho đã ghi bộ chết
     if(Array.isArray(j.uu_tien))VNUUKHO=j.uu_tien;
     for(const b of j.bo){if(Array.isArray(b.b)&&b.b.length===4)VNGOC.set(+b.id,b.b);if(vnThemBo(b.id,b.b,true))n++}
     if(n){vnLuu();vnMsg();drawMap()}
   }).catch(()=>{});
+  if(KHOGOC)setTimeout(banMoi,1500);
   const hg=location.hash.match(/glkq=([^&]+)/);
   if(hg){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}
     let kq=null;try{kq=JSON.parse(decodeURIComponent(hg[1]))}catch(e){}

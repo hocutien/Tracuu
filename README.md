@@ -49,6 +49,10 @@ Chỉ khi nào **đổi biểu tượng hoặc manifest** thì mới cần mở 
 | `sw.js` | bộ nhớ đệm để mở được khi không có mạng |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | biểu tượng |
 
+## Lớp nhà Duyên Hải
+
+Nút **🏠 Lớp nhà Duyên Hải** trong mục *Các lớp dữ liệu* tải `phuong-an.kml` từ repo `nha-duyen-hai` và chồng lên bản đồ như một lớp KML bình thường (cần có mạng).
+
 ## Lưu ý riêng tư
 
 Repo công khai nghĩa là ai có đường dẫn đều xem được **mã nguồn công cụ**. Trong đó

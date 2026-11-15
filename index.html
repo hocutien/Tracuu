@@ -684,6 +684,7 @@ Nạp xong bấm <b>Lưu chỉ mục</b> để cất file .json vào Drive — l
     <button id="bqh" title="Thêm lớp chồng: KML, KMZ, DGN, DXF" style="padding:6px 10px;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:3px;cursor:pointer;font-weight:600">+ Thêm lớp chồng</button>
   </div>
   <input type="file" id="fqh" multiple class="hide">
+  <button id="bnha" type="button" title="Chồng phương án cải tạo nhà Duyên Hải (thửa 320 tờ 51) lên bản đồ" style="margin-top:6px;width:100%;min-height:40px;padding:6px 10px;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:3px;cursor:pointer;font-weight:600">🏠 Lớp nhà Duyên Hải (phương án cải tạo)</button>
   <div id="qhlist"></div>
   <p class="note" id="qhmsg" style="margin:4px 0 0"></p>
 </div>
@@ -4456,6 +4457,21 @@ function veDsLop(){
 }
 function veDsQH(){LOPKY='';syncLop()}
 $('bqh').onclick=()=>$('fqh').click();
+/* Lớp phương án nhà Duyên Hải: lấy KML từ repo nha-duyen-hai rồi nạp như một lớp chồng thường */
+const NHA_KML='https://hocutien.github.io/nha-duyen-hai/phuong-an.kml';
+async function napNha(){
+  const cu=QH.find(l=>l.nha);
+  if(cu){cu.on=true;khungQH(cu);veDsQH();drawMap();if($('mapwrap').classList.contains('off'))setMap(true);if(heptay()&&!document.body.classList.contains('tmap'))tab('map');return}
+  $('qhmsg').textContent='Đang tải lớp nhà Duyên Hải…';
+  try{
+    const r=await fetch(NHA_KML,{cache:'no-cache'});if(!r.ok)throw new Error('máy chủ trả lỗi '+r.status);
+    const f=new File([await r.blob()],'nha-duyen-hai.kml',{type:'application/vnd.google-earth.kml+xml'});
+    const n=QH.length;
+    await $('fqh').onchange({target:{files:[f],value:''}});
+    const L=QH[n];if(L){L.nha=1;khungQH(L);veDsQH();drawMap()}
+  }catch(e){$('qhmsg').textContent='Không tải được lớp nhà Duyên Hải: '+(e.message||e)+'. Cần có mạng.'}
+}
+$('bnha').onclick=napNha;
 $('fqh').onchange=async e=>{
   const fs=[...e.target.files];e.target.value='';
   if(!fs.length)return;

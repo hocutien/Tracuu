@@ -60,7 +60,8 @@ Nút **🗺️ Lớp dự án quy hoạch** nạp hai lớp chồng (cần có m
 | File | Nội dung |
 |---|---|
 | `du-lieu/qh-nen-gtvt-duyenhai.kmz` | Ảnh sơ đồ GTVT – QH tỉnh Vĩnh Long (07.02.2026), cắt 16 ô, mỗi ô ghim bằng `gx:LatLonQuad` |
-| `du-lieu/qh-du-an-duyenhai.kmz` | Các tuyến dự án, màu theo tình trạng vốn (xanh lá có vốn; cam vốn 2027 nhưng vướng GPMB; đỏ có chủ trương chưa vốn; tím cao tốc TW; nâu KCN) |
+| `du-lieu/qh-kkt-dinhan.kmz` | Sơ đồ sử dụng đất QHC KKT Định An 2040 (QĐ 455/QĐ-TTg), nắn theo kênh đào và bờ biển, sai số ước 200–300 m |
+| `du-lieu/qh-du-an-duyenhai.kmz` | Các tuyến dự án và các điểm T1–T11 thuộc danh mục thu hồi đất 2027 (đặt theo trung tâm xã), màu theo tình trạng vốn (xanh lá có vốn; cam vốn 2027 nhưng vướng GPMB; đỏ có chủ trương chưa vốn; tím cao tốc TW; nâu KCN) |
 
 Cách gán toạ độ: lưới kinh vĩ độ in trên khung sơ đồ là toạ độ địa lý **VN-2000**; sơ đồ được nắn theo lưới đó (UTM 48, sai số nắn ~2 m trên bản vẽ) rồi đổi sang WGS84 cho KML. So với tim tuyến thiết kế đường hành lang ven biển, nét trên sơ đồ lệch khoảng 20–40 m — đây là giới hạn của sơ đồ tỷ lệ 1:100.000, không dùng để đo ranh thửa. Hai file này mở được cả trên Google Earth.
 

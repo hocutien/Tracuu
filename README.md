@@ -53,6 +53,17 @@ Chỉ khi nào **đổi biểu tượng hoặc manifest** thì mới cần mở 
 
 Nút **🏠 Lớp nhà Duyên Hải** trong mục *Các lớp dữ liệu* tải `phuong-an.kml` từ repo `nha-duyen-hai` và chồng lên bản đồ như một lớp KML bình thường (cần có mạng).
 
+## Lớp dự án quy hoạch (Duyên Hải – Trà Cú – Cầu Ngang)
+
+Nút **🗺️ Lớp dự án quy hoạch** nạp hai lớp chồng (cần có mạng lần đầu, sau đó dùng bản đã lưu):
+
+| File | Nội dung |
+|---|---|
+| `du-lieu/qh-nen-gtvt-duyenhai.kmz` | Ảnh sơ đồ GTVT – QH tỉnh Vĩnh Long (07.02.2026), cắt 16 ô, mỗi ô ghim bằng `gx:LatLonQuad` |
+| `du-lieu/qh-du-an-duyenhai.kmz` | Các tuyến dự án, màu theo tình trạng vốn (xanh lá có vốn; cam vốn 2027 nhưng vướng GPMB; đỏ có chủ trương chưa vốn; tím cao tốc TW; nâu KCN) |
+
+Cách gán toạ độ: lưới kinh vĩ độ in trên khung sơ đồ là toạ độ địa lý **VN-2000**; sơ đồ được nắn theo lưới đó (UTM 48, sai số nắn ~2 m trên bản vẽ) rồi đổi sang WGS84 cho KML. So với tim tuyến thiết kế đường hành lang ven biển, nét trên sơ đồ lệch khoảng 20–40 m — đây là giới hạn của sơ đồ tỷ lệ 1:100.000, không dùng để đo ranh thửa. Hai file này mở được cả trên Google Earth.
+
 ## Lưu ý riêng tư
 
 Repo công khai nghĩa là ai có đường dẫn đều xem được **mã nguồn công cụ**. Trong đó

@@ -430,7 +430,7 @@ fieldset,.sheet,.cand,#sidebody>details{border-radius:var(--r)}
       <b>Tra cứu thửa đất</b>
       <span id="brandsub">chưa nạp tờ nào</span>
       <span class="mlbadge"><i>ML</i>design by 7410-Mạnh Lắm</span>
-      <small id="appver" style="color:#6d6a60;font-size:11px">v73 · 02/12/2026</small>
+      <small id="appver" style="color:#6d6a60;font-size:11px">v74 · 22/12/2026</small>
     </div>
     <div id="qbox">
       <input id="q" placeholder="Số thửa · 32: 459-470 · tên · toạ độ" spellcheck="false" autocomplete="off">
@@ -684,7 +684,6 @@ Nạp xong bấm <b>Lưu chỉ mục</b> để cất file .json vào Drive — l
     <button id="bqh" title="Thêm lớp chồng: KML, KMZ, DGN, DXF" style="padding:6px 10px;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:3px;cursor:pointer;font-weight:600">+ Thêm lớp chồng</button>
   </div>
   <input type="file" id="fqh" multiple class="hide">
-  <button id="bnha" type="button" title="Chồng phương án cải tạo nhà Duyên Hải (thửa 320 tờ 51) lên bản đồ" style="margin-top:6px;width:100%;min-height:40px;padding:6px 10px;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:3px;cursor:pointer;font-weight:600">🏠 Lớp nhà Duyên Hải (phương án cải tạo)</button>
   <button id="bduan" type="button" title="Chồng nền sơ đồ GTVT QH tỉnh và các tuyến dự án (Duyên Hải – Trà Cú – Cầu Ngang) lên bản đồ" style="margin-top:6px;width:100%;min-height:40px;padding:6px 10px;font-size:13px;border:1px solid var(--rule);background:#fff;border-radius:3px;cursor:pointer;font-weight:600">🗺️ Lớp dự án quy hoạch (Duyên Hải – Trà Cú – Cầu Ngang)</button>
   <div id="qhlist"></div>
   <p class="note" id="qhmsg" style="margin:4px 0 0"></p>
@@ -4458,21 +4457,6 @@ function veDsLop(){
 }
 function veDsQH(){LOPKY='';syncLop()}
 $('bqh').onclick=()=>$('fqh').click();
-/* Lớp phương án nhà Duyên Hải: lấy KML từ repo nha-duyen-hai rồi nạp như một lớp chồng thường */
-const NHA_KML='https://hocutien.github.io/nha-duyen-hai/phuong-an.kml';
-async function napNha(){
-  const cu=QH.find(l=>l.nha);
-  if(cu){cu.on=true;khungQH(cu);veDsQH();drawMap();if($('mapwrap').classList.contains('off'))setMap(true);if(heptay()&&!document.body.classList.contains('tmap'))tab('map');return}
-  $('qhmsg').textContent='Đang tải lớp nhà Duyên Hải…';
-  try{
-    const r=await fetch(NHA_KML,{cache:'no-cache'});if(!r.ok)throw new Error('máy chủ trả lỗi '+r.status);
-    const f=new File([await r.blob()],'nha-duyen-hai.kml',{type:'application/vnd.google-earth.kml+xml'});
-    const n=QH.length;
-    await $('fqh').onchange({target:{files:[f],value:''}});
-    const L=QH[n];if(L){L.nha=1;khungQH(L);veDsQH();drawMap()}
-  }catch(e){$('qhmsg').textContent='Không tải được lớp nhà Duyên Hải: '+(e.message||e)+'. Cần có mạng.'}
-}
-$('bnha').onclick=napNha;
 /* Lớp dự án quy hoạch khu vực Duyên Hải – Trà Cú – Cầu Ngang (v72, v73 thêm QHC KKT Định An và danh mục thu hồi đất 2027):
    - du-lieu/qh-nen-gtvt-duyenhai.kmz: ảnh sơ đồ GTVT QH tỉnh Vĩnh Long (07.02.2026) cắt 16 ô, mỗi ô ghim bằng gx:LatLonQuad.
      Sơ đồ được nắn theo lưới kinh vĩ độ VN-2000 in trên khung (UTM 48) rồi đổi sang WGS84; sơ đồ gốc 1:100.000 nên có thể lệch vài chục mét.

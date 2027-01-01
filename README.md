@@ -69,6 +69,10 @@ Cách gán toạ độ: lưới kinh vĩ độ in trên khung sơ đồ là to�
 - Thẻ thửa có phần «Chi tiết»: diện tích, chu vi, từng cạnh, toạ độ đỉnh VN-2000, chép tất cả.
 - Máy tính: thanh công cụ một hàng, phần còn lại trong «Thêm».
 
+## Bản v76: in trắng đen
+
+Trong «Chọn vùng in» có ô «Kiểu in»: *Trắng đen, nét rõ* (không ảnh nền, thửa chọn gạch chéo), *Trắng đen, nền mờ* (ảnh nền xám nhạt, chỉnh được) và *Màu*. Khung chọn hiện trước đúng kiểu sẽ in; app nhớ kiểu dùng lần trước.
+
 ## Lưu ý riêng tư
 
 Repo công khai nghĩa là ai có đường dẫn đều xem được **mã nguồn công cụ**. Trong đó

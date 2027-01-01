@@ -420,6 +420,7 @@ fieldset,.sheet,.cand,#sidebody>details{border-radius:var(--r)}
   #mobtab button{font-size:14px}
   #mobtab button.on{box-shadow:inset 0 3px 0 var(--moss);background:#f3f7f3}
 }
+body.chonin #mapchip{display:none!important}   /* v76: đang chọn vùng in thì cất thẻ thửa, khỏi che phần xem trước */
 /* ===== v75: nút tìm nhanh, gần đây / ghim, thẻ thửa hai mức, thanh công cụ một hàng ===== */
 .qnhanh{display:flex;gap:6px;margin-top:8px}
 .qnhanh button{flex:1 1 0;min-width:0;min-height:40px;padding:6px 4px;font-size:12.5px;font-weight:600;border:1px solid var(--rule);background:#fff;color:#16211c;
@@ -498,7 +499,7 @@ fieldset,.sheet,.cand,#sidebody>details{border-radius:var(--r)}
       <b>Tra cứu thửa đất</b>
       <span id="brandsub">chưa nạp tờ nào</span>
       <span class="mlbadge"><i>ML</i>design by 7410-Mạnh Lắm</span>
-      <small id="appver" style="color:#6d6a60;font-size:11px">v75 · 01/01/2027</small>
+      <small id="appver" style="color:#6d6a60;font-size:11px">v76 · 01/01/2027</small>
     </div>
     <div id="qbox">
       <input id="q" placeholder="Số thửa · 32: 459-470 · tên · toạ độ" spellcheck="false" autocomplete="off">
@@ -809,10 +810,15 @@ Nạp xong bấm <b>Lưu chỉ mục</b> để cất file .json vào Drive — l
   <div class="row">
     <div><label for="porient" style="margin-top:0">Hướng giấy A4</label>
       <select id="porient"><option value="portrait">Dọc</option><option value="landscape">Ngang</option></select></div>
+    <div><label for="pkieu" style="margin-top:0">Kiểu in</label>
+      <select id="pkieu"><option value="ro">Trắng đen, nét rõ</option><option value="mo">Trắng đen, nền mờ</option><option value="mau">Màu</option></select></div>
   </div>
+  <div id="pmorow" class="hide"><label for="pmo">Độ đậm ảnh nền khi in: <span id="pmov">30%</span></label><input type="range" id="pmo" min="10" max="70" step="5" value="30"></div>
+  <p class="note" id="pkghi" style="margin:6px 0 0"></p>
   <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:14px">
     <label style="margin:0;display:flex;align-items:center;gap:6px;font-weight:400"><input type="checkbox" id="pchu" style="width:auto;margin:0"> In tên chủ sử dụng</label>
     <label style="margin:0;display:flex;align-items:center;gap:6px;font-weight:400"><input type="checkbox" id="plan" style="width:auto;margin:0"> In thửa lân cận không chọn</label>
+    <label id="pqhl" style="margin:0;display:flex;align-items:center;gap:6px;font-weight:400"><input type="checkbox" id="pqh" style="width:auto;margin:0"> In lớp chồng (KML, DGN)</label>
   </div>
   <div class="mini" style="margin-top:8px">
     <button id="psnap">Làm tròn tỷ lệ</button>
@@ -2579,6 +2585,9 @@ let OLTOL=0;                       // v35: độ chính xác của cú bấm g�
 let VUNGMODE=false, VRECT=null, vStart=null, OLVUNGDUNG=false, VGAP=null;   // VGAP: ô 10 m trong khung vừa quét mà Mạnh Lắm không có ranh (v34)   // v33: chế độ khoanh vùng (kéo khung), khung đang kéo, điểm bắt đầu, cờ dừng
 let PRECT=null;              // vùng in, toạ độ thế giới {x0,y0,x1,y1}
 let PORIENT='portrait';
+/* v76: kiểu in — 'mau' như cũ; 'mo' trắng đen, ảnh nền xám nhạt; 'ro' trắng đen, không ảnh nền. Chỉ đổi bản in / PNG và phần xem trước trong khung in */
+let INK='ro', INKMO=30;
+try{const k=localStorage.getItem('inkieu');if(['mau','mo','ro'].includes(k))INK=k;const m=+localStorage.getItem('inmo');if(m>=10&&m<=70)INKMO=m}catch(e){}
 /* Khổ giấy A4 trừ lề 10mm mỗi bên, rồi trừ tiếp 22mm dành cho tiêu đề và dòng
    tỷ lệ ở đầu trang — nhờ vậy bản đồ vừa đúng một trang, không tràn sang trang sau
    và tỷ lệ in ra vẫn đúng vì ảnh luôn rộng bằng đúng bề ngang vùng in. */
@@ -2659,6 +2668,7 @@ function veBanDo(){
     x.fillStyle='rgba(255,255,255,.85)';const w=x.measureText(ghi).width+8;
     x.fillRect(W-w-2,H-16,w,14);x.fillStyle='#16211c';x.fillText(ghi,W-6,H-4)}
   if(PRINTMODE&&PRECT){
+    xemTruocIn(x,W,H);
     const a=W2S([PRECT.x0,PRECT.y1]),b=W2S([PRECT.x1,PRECT.y0]);
     x.save();x.fillStyle='rgba(22,33,28,.35)';
     x.beginPath();x.rect(0,0,W,H);x.rect(a[0],a[1],b[0]-a[0],b[1]-a[1]);
@@ -2681,6 +2691,29 @@ function veBanDo(){
   }
   chipThua();
   if(typeof vnMsg==='function')vnMsg();
+}
+/* v76: chữ trên bản in trắng đen — đen, to hơn, viền trắng đặc; thửa chọn chữ to hơn thửa lân cận */
+function nhanDen(x,t,pts,wpx,hpx,W,H,opt){
+  const fs=opt.fs,on=SEL.has(t.id),F='Helvetica,Arial,sans-serif';
+  x.textAlign='center';x.lineJoin='round';x.strokeStyle='#fff';x.fillStyle='#000';
+  const viet=(s,cx,cy,c,dam,w)=>{x.font=`${dam} ${c*fs}px ${F}`;x.lineWidth=w*fs;x.strokeText(s,cx,cy);x.fillText(s,cx,cy)};
+  if(opt.dim&&(on||!opt.coChon)){
+    x.textBaseline='bottom';
+    for(let i=0;i<t.r.length;i++){
+      const p=t.r[i],q=t.r[(i+1)%t.r.length],d=Math.hypot(q[0]-p[0],q[1]-p[1]),A=pts[i],B=pts[(i+1)%pts.length],px=Math.hypot(B[0]-A[0],B[1]-A[1]);
+      if(px<36*fs||d<0.3)continue;
+      if(A[0]<-40&&B[0]<-40||A[0]>W+40&&B[0]>W+40||A[1]<-40&&B[1]<-40||A[1]>H+40&&B[1]>H+40)continue;
+      let g=Math.atan2(B[1]-A[1],B[0]-A[0]);if(g>Math.PI/2||g<-Math.PI/2)g+=Math.PI;
+      x.save();x.translate((A[0]+B[0])/2,(A[1]+B[1])/2);x.rotate(g);viet(d.toFixed(2),0,-3.5*fs,12,700,4);x.restore();
+    }
+  }
+  if(!opt.lab||wpx<=34*fs||hpx<=18*fs)return;
+  const ds=[[coSo(t)?t.s:'?',on?17:12,700]];
+  if(t.d||t.a)if(hpx>(on?44:34)*fs&&wpx>(on?70:50)*fs)ds.push([fmt(t.d||t.a,1)+' m²'+(t.d?'':' (ranh)')+(t.l?' · '+t.l:''),on?12.5:10,600]);
+  if(opt.chu!==false&&t.chu&&hpx>62*fs&&wpx>80*fs)ds.push([t.chu.length>28?t.chu.slice(0,27)+'…':t.chu,on?12:10,600]);
+  const cx=pts.reduce((s,p)=>s+p[0],0)/pts.length,cy=pts.reduce((s,p)=>s+p[1],0)/pts.length,cao=ds.reduce((s,d)=>s+d[1]*1.25,0)*fs;
+  x.textBaseline='middle';let y=cy-cao/2;
+  for(const [s,c,dam] of ds){y+=c*.625*fs;viet(s,cx,y,c,dam,5);y+=c*.625*fs}
 }
 function paint(x,W,H,vw,opt){
   /* vẽ một nhóm tờ trong MỘT lượt: gộp ranh cùng kiểu vào một đường, tô và kẻ một lần;
@@ -2715,6 +2748,18 @@ function paint(x,W,H,vw,opt){
       if(FLASH&&FLASH.id===t.id)flash=t;
       if(cang&&((opt.lab&&wpx>34*fs&&hpx>18*fs)||(opt.dim&&Math.max(wpx,hpx)>30*fs)))chi.push({t,a,wpx,hpx});
     }
+    if(opt.ink){                                  // v76: trắng đen — phân biệt bằng độ dày nét, không bằng màu
+      x.save();x.globalAlpha=1;
+      const vien=(P,w)=>{if(opt.ink==='mo'){x.strokeStyle='#fff';x.lineWidth=(w+2.6)*fs;x.stroke(P)}x.strokeStyle='#000';x.lineWidth=w*fs;x.stroke(P)};
+      if(nOk)vien(pOk,.9);if(nNg)vien(pNg,.9);
+      if(nSel){
+        if(opt.ink==='ro'){x.save();x.clip(pSel);x.beginPath();const B=13*fs;
+          for(let c=-H;c<W;c+=B){x.moveTo(c,H);x.lineTo(c+H,0)}
+          x.strokeStyle='#8c8c8c';x.lineWidth=.6*fs;x.stroke();x.restore()}
+        vien(pSel,3);
+      }
+      x.restore();continue;
+    }
     x.save();x.globalAlpha=a;
     if(nOk){x.fillStyle='rgba(61,107,79,.12)';x.fill(pOk)}
     if(nNg){x.fillStyle='rgba(168,112,15,.18)';x.fill(pNg)}
@@ -2731,8 +2776,9 @@ function paint(x,W,H,vw,opt){
   /* nhãn vẽ sau cùng để không bị tờ khác đè lên */
   if(chi.length>4000)chi.length=4000;
   for(const {t,a,wpx,hpx} of chi){
-    x.globalAlpha=Math.max(a,.25);
+    x.globalAlpha=opt.ink?1:Math.max(a,.25);
     const pts=t.r.map(T);
+    if(opt.ink){nhanDen(x,t,pts,wpx,hpx,W,H,opt);continue}
     if(opt.lab&&wpx>34*fs&&hpx>18*fs){
       const cx=pts.reduce((s,p)=>s+p[0],0)/pts.length, cy=pts.reduce((s,p)=>s+p[1],0)/pts.length;
       x.textAlign='center';x.textBaseline='middle';
@@ -2869,8 +2915,9 @@ $('mlab').onclick=e=>{SHOWLAB=!SHOWLAB;e.currentTarget.classList.toggle('on',SHO
 $('mdim').onclick=e=>{SHOWDIM=!SHOWDIM;e.currentTarget.classList.toggle('on',SHOWDIM);drawMap()};
 $('mprint').onclick=e=>{
   PRINTMODE=!PRINTMODE;e.currentTarget.classList.toggle('on',PRINTMODE);
-  $('printbox').classList.toggle('hide',!PRINTMODE);
+  $('printbox').classList.toggle('hide',!PRINTMODE);document.body.classList.toggle('chonin',PRINTMODE);
   if(!PRINTMODE)PRECT=null;
+  if(PRINTMODE)inkUI();
   if(PRINTMODE)khay(false);        /* thu khay lại để kéo khung trên bản đồ */
   drawMap();
 };
@@ -2897,12 +2944,34 @@ $('psnap').onclick=()=>{
   drawMap();showScale();
 };
 
+/* v76: chọn kiểu in, nhớ cho lần sau */
+function inkUI(){
+  $('pkieu').value=INK;$('pmo').value=INKMO;$('pmov').textContent=INKMO+'%';
+  $('pmorow').classList.toggle('hide',INK!=='mo');$('pqhl').style.display=INK==='mau'?'none':'flex';
+  $('pkghi').textContent=INK==='ro'?'Giấy trắng, viền đen đậm, thửa chọn gạch chéo. Dễ đọc số nhất.'
+    :INK==='mo'?(BASEKEY?'Ảnh nền đổi sang xám nhạt, thửa chọn viền đen đậm, không tô.':'Chưa bật lớp nền nên bản in sẽ không có ảnh. Chọn lớp nền trong «Lớp nền & độ đậm».')
+    :'Giữ màu như trên bản đồ, hợp với máy in màu.';
+}
+$('pkieu').onchange=e=>{INK=e.target.value;try{localStorage.setItem('inkieu',INK)}catch(x){}inkUI();drawMap()};
+$('pmo').oninput=e=>{INKMO=+e.target.value;try{localStorage.setItem('inmo',INKMO)}catch(x){}$('pmov').textContent=INKMO+'%';drawMap()};
+['pchu','plan','pqh'].forEach(id=>$(id).addEventListener('change',()=>drawMap()));
+/* xem trước: vẽ đúng kiểu in trong khung chọn, ngoài khung giữ bản đồ thường để còn biết đang ở đâu */
+function xemTruocIn(x,W,H){
+  if(INK==='mau'||!PRECT)return;
+  const a=W2S([PRECT.x0,PRECT.y1]),b=W2S([PRECT.x1,PRECT.y0]),w=b[0]-a[0];if(w<20)return;
+  const fs=w/700;
+  x.save();x.beginPath();x.rect(a[0],a[1],w,b[1]-a[1]);x.clip();
+  x.fillStyle='#fff';x.fillRect(a[0],a[1],w,b[1]-a[1]);
+  paintBase(x,W,H,VW,DPR(),true);
+  veCacLop(x,W,H,VW,DPR(),fs,optIn(fs));
+  x.restore();
+}
 /* ---- kết xuất bản in ---- */
 /* tuỳ chọn nội dung bản in: mặc định không in tên chủ và không in thửa lân cận */
 function optIn(fs){
   const chu=!!($('pchu')&&$('pchu').checked), lan=!!($('plan')&&$('plan').checked);
   const coChon=allThua().some(t=>SEL.has(t.id)&&t.r);
-  return {lab:true,dim:true,fs,chu,onlySel:!lan&&coChon};
+  return {lab:true,dim:true,fs,chu,onlySel:!lan&&coChon,ink:INK==='mau'?'':INK,coChon,qh:$('pqh').checked};
 }
 /* huy hiệu "design by 7410-Mạnh Lắm" đóng dấu giữa mép dưới bản in / ảnh PNG */
 function veHuyHieuML(x,W,H,fs){
@@ -2985,8 +3054,8 @@ function inChongLop(px){
   if(!tiles.length)return null;
   const cv=renderPrint(px,true,ghi);
   const esc=u=>u.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
-  const op=Math.min(1,BASEOPA/100), t=BASEOPA>100?BASEOPA-100:0;
-  const loc=t?`filter:saturate(${100+t*1.6}%) contrast(${100+t*0.9}%)`:'';
+  const mo=INK==='mo',op=mo?INKMO/100:Math.min(1,BASEOPA/100), t=!mo&&BASEOPA>100?BASEOPA-100:0;
+  const loc=t?`filter:saturate(${100+t*1.6}%) contrast(${100+t*0.9}%)`:mo?'filter:grayscale(1)':'';
   const img=tiles.map(o=>`<image href="${esc(o.url)}" width="256.6" height="256.6" preserveAspectRatio="none" transform="matrix(${o.m.map(v=>+v.toFixed(5)).join(' ')})"/>`).join('');
   const svg=`<svg class="pmap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="aspect-ratio:${W}/${H}">
     <defs><clipPath id="pclip"><rect width="${W}" height="${H}"/></clipPath></defs>
@@ -3014,6 +3083,10 @@ function veDeIn(px){
 }
 $('pimg').onclick=async()=>{
   if(!PRECT)return showScale();
+  if(INK==='mo'&&BASEKEY){                       // v76: chờ ô ảnh nền tải đủ rồi mới xuất
+    renderPrint(2400);baoNgan('Đang tải ảnh nền…');
+    for(let i=0;i<48&&[...TILES.values()].some(m=>m&&!m.complete);i++)await new Promise(r=>setTimeout(r,250));
+  }
   const cv=veDeIn(2400);
   cv.toBlob(b=>dl(b,slug(autoTitle())+'.png'),'image/png');
 };
@@ -3023,7 +3096,7 @@ $('pprint').onclick=()=>{
   if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
   st.textContent=`@page{size:A4 ${PORIENT};margin:10mm}`;
   const S=SRC[BASEKEY];
-  const chong=S&&S.cors===false&&!PRNOBASE?inChongLop(2400):null;
+  const chong=S&&INK!=='ro'&&(S.cors===false||INK==='mo')&&!PRNOBASE?inChongLop(2400):null;
   if(chong){
     buildPrintout(null,chong.svg);
     $('gpsmsg').innerHTML='<div class="caution">Đang tải ảnh nền để in…</div>';
@@ -3180,6 +3253,8 @@ function tileImg(key,url,z,sk){
 function paintBase(x,W,H,vw,k,forPrint,coll){
   if(!BASEKEY||!SRC[BASEKEY]||LON0==null)return null;
   if(forPrint&&PRNOBASE&&!coll)return null;
+  if(forPrint&&INK==='ro')return null;
+  const mo=forPrint&&INK==='mo';                // v76: ảnh nền xám nhạt
   const S=SRC[BASEKEY];
   if(S.tok&&!MBKEY)return 'Chưa có token cho nguồn này';
   if(hong(BASEKEY))return '⚠ Nguồn "'+S.ten+'" không tải được ảnh — chọn nguồn khác ở mục Lớp nền';
@@ -3193,11 +3268,11 @@ function paintBase(x,W,H,vw,k,forPrint,coll){
   }
   const latm=(la0+la1)/2;
   // chọn mức phóng cho khớp độ phân giải màn hình
-  let z=Math.round(Math.log2(156543.03392*Math.cos(latm/R2D)*vw.sc))+(forPrint&&!coll?1:0);
+  let z=Math.round(Math.log2(156543.03392*Math.cos(latm/R2D)*vw.sc))+(forPrint&&!coll&&!mo?1:0);
   z=Math.max(2,Math.min(S.max,ZCAP[BASEKEY]!==undefined?ZCAP[BASEKEY]:99,z));
   x.save();
-  x.globalAlpha=Math.min(1,BASEOPA/100);
-  if(BASEOPA>100){
+  x.globalAlpha=mo?1:Math.min(1,BASEOPA/100);
+  if(BASEOPA>100&&!mo){
     const t=BASEOPA-100;
     try{ x.filter=`saturate(${100+t*1.6}%) contrast(${100+t*0.9}%)` }catch(e){}
   }
@@ -3219,7 +3294,7 @@ function paintBase(x,W,H,vw,k,forPrint,coll){
     const [ea,fa]=lonlat2px(la1,lo0,zz), [eb,fb]=lonlat2px(la0,lo1,zz);
     const ax0=Math.floor(ea/256),ax1=Math.floor(eb/256);
     const ay0=Math.floor(fa/256),ay1=Math.floor(fb/256);
-    if((ax1-ax0+1)*(ay1-ay0+1)>(coll?700:160))return;
+    if((ax1-ax0+1)*(ay1-ay0+1)>(coll||mo?700:160))return;
     for(let tx=ax0;tx<=ax1;tx++)for(let ty=ay0;ty<=ay1;ty++){
       if(tx<0||ty<0||tx>=nn||ty>=nn)continue;
       put(S.url(zz,tx,ty),BASEKEY+'/'+zz+'/'+tx+'/'+ty,tx,ty,zz);
@@ -3229,6 +3304,10 @@ function paintBase(x,W,H,vw,k,forPrint,coll){
   if(coll){lop(z);return S.ghi+' · mức '+z}
   if(z>=6)lop(z-3);          // lớp nền thô, lấp chỗ trống trong lúc chờ tải
   lop(z);
+  if(mo){                    // phủ trắng cho nhạt, rồi bỏ màu (không dùng filter vì Safari không có)
+    x.setTransform(k,0,0,k,0,0);x.globalAlpha=1-INKMO/100;x.fillStyle='#fff';x.fillRect(0,0,W,H);
+    x.globalAlpha=1;x.globalCompositeOperation='saturation';x.fillStyle='#808080';x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';
+  }
   /* lớp quy hoạch chồng lên ảnh nền. Chỉ vẽ trên màn hình: ảnh không có CORS nên không xuất PNG / in được */
   let ghiQH='';
   if(GL.on&&!forPrint){
@@ -4500,7 +4579,7 @@ function veCacLop(x,W,H,vw,k,fs,opt){
     if(key[0]==='t'){const to=key.slice(2);if(lopHien(to))nhom.push(to)}
     else{
       const L=QH.find(l=>'q:'+l.id===key);
-      if(L&&L.on&&L.op>0){xa();veQH1(L,x,W,H,vw,k,fs)}
+      if(L&&L.on&&L.op>0&&(!opt.ink||opt.qh)){xa();veQH1(L,x,W,H,vw,k,fs)}
     }
   }
   xa();

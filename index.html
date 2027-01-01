@@ -2362,7 +2362,8 @@ function drawResults(){
   if(!choSo&&qv&&(qv.to||toChon||coNoi)&&qv.want.size&&qv.want.size<=5&&(coNoi||(!list.length&&!(vnKq&&vnKq.length)))){
     if(TRKQ&&TRKQ.raw===raw2){
       const nutTo='min-height:44px;padding:8px 10px;margin:4px 0;width:100%;text-align:left;font-size:13.5px;border:1px solid var(--rule);border-radius:8px;background:#fffdf8;color:#16211c;cursor:pointer';
-      if(TRKQ.dang)$('res').insertAdjacentHTML('beforeend',`<p class="note">${esc(TRKQ.dang)}</p>`);
+      if(TRKQ.dang){$('res').querySelectorAll(':scope>p.note').forEach(n=>n.remove());   // v75: đang tìm thì chưa báo «Không có thửa nào khớp»
+        $('res').insertAdjacentHTML('beforeend',`<p class="note"><b>${esc(TRKQ.dang)}</b></p>`)}
       else if(TRKQ.hoi){                        // v66: tên nơi chưa rõ → hỏi người dùng là nơi nào rồi mới hỏi Mạnh Lắm
         $('res').insertAdjacentHTML('beforeend',`<div class="togrp mo"><div class="tohead"><b style="padding:6px 2px">${esc(TRKQ.cau)}</b></div><div style="padding:2px 6px 6px">${
           TRKQ.hoi.map((y,i)=>`<button type="button" class="trhoi" data-i="${i}" style="${nutTo}">${esc(y.nhan)}</button>`).join('')}</div></div>`);
@@ -5971,7 +5972,8 @@ function noiDanhMuc(){
   if(NOIDM)return NOIDM;
   try{const c=JSON.parse(localStorage.getItem('dmtv')||'null');if(c&&c.ds&&c.ds.length>50&&Date.now()-c.t<30*86400000)return NOIDM=Promise.resolve(c.ds)}catch(e){}
   return NOIDM=(async()=>{const hs=await olGoi('/districts/84'),ds=[];
-    for(const h of hs)for(const x of await olGoi('/communes/'+h.id))ds.push({id:String(x.id),ten:x.name,hid:String(h.id),huyen:h.name});
+    const xs=await Promise.all(hs.map(h=>olGoi('/communes/'+h.id)));   // v75: hỏi song song các huyện, trước đây lần lượt nên lần đầu chờ ~8 giây
+    hs.forEach((h,i)=>{for(const x of xs[i])ds.push({id:String(x.id),ten:x.name,hid:String(h.id),huyen:h.name})});
     try{localStorage.setItem('dmtv',JSON.stringify({t:Date.now(),ds}))}catch(e){}
     return ds})().catch(e=>{NOIDM=null;throw e});
 }
@@ -6031,7 +6033,7 @@ async function timNoiChay(raw,y,tu,dsCu){       // tìm số thửa trong các x
   const dcCua=l=>[l.tenxa,l.tenhuyen,l.tentinh].filter(Boolean).join(', ');
   TRKQ={raw,dang:`Đang tìm thửa ${so}${qv.to?' tờ '+qv.to:''} ở ${y.ngan}…`,ds:dsCu||[],noi:y};drawResults();
   let tat=[];
-  try{for(const c of y.xas)tat.push(...(await olGoi('/map_layers',{tinh_id:'84',huyen_id:c.hid,xa_id:c.id,type:'dc',current:1,pageSize:200})).filter(l=>l.type==='dc'))}
+  try{for(const a of await Promise.all(y.xas.map(c=>olGoi('/map_layers',{tinh_id:'84',huyen_id:c.hid,xa_id:c.id,type:'dc',current:1,pageSize:200}))))tat.push(...a.filter(l=>l.type==='dc'))}   // v75: hỏi song song các xã cũ
   catch(e){TRKQ={raw,ds:dsCu||[],noi:y,ly:'Không gọi được Mạnh Lắm: '+e.message};return drawResults()}
   if($('q').value.trim()!==raw)return;
   tat.sort((a,b)=>SXS(olSoTo(a),olSoTo(b))||(b.year||0)-(a.year||0));
@@ -7233,10 +7235,11 @@ const qNhoDs=dm=>{                              // danh mục Trà Vinh cũ → 
 };
 async function qNapNoi(dau){
   const el=$('qfnoi');if(!el)return;
-  el.innerHTML=`<option value="">${dau}</option>`;
+  const lan=el.dataset.lan=String(+(el.dataset.lan||0)+1);
+  el.innerHTML='<option value="">Đang tải danh sách xã…</option>';
   document.querySelectorAll('#qform .kieu button').forEach(b=>{b.classList.toggle('on',b.dataset.k===QKIEU);b.setAttribute('aria-pressed',b.dataset.k===QKIEU?'true':'false')});
-  try{QNOI=qNhoDs(await noiDanhMuc())}catch(e){$('qfmsg').textContent='Chưa tải được danh sách xã. Kiểm tra mạng rồi mở lại.';return}
-  if(!el.isConnected)return;
+  try{QNOI=qNhoDs(await noiDanhMuc())}catch(e){el.innerHTML=`<option value="">${dau}</option>`;if($('qfmsg'))$('qfmsg').textContent='Chưa tải được danh sách xã. Kiểm tra mạng rồi mở lại.';return}
+  if(!el.isConnected||el.dataset.lan!==lan)return;
   const nh=new Map();QNOI.forEach((n,i)=>{if(!nh.has(n.nhom))nh.set(n.nhom,[]);nh.get(n.nhom).push(`<option value="${i}">${esc(n.nhan)}</option>`)});
   el.innerHTML=`<option value="">${dau}</option>`+[...nh].map(([g,o])=>g?`<optgroup label="${esc(g)}">${o.join('')}</optgroup>`:o.join('')).join('');
   let k='';try{k=localStorage.getItem('qnoi')||''}catch(e){}
@@ -7278,7 +7281,7 @@ function qMo(f){
     $('qfgo').onclick=async()=>{const n=$('qfnoi').value!==''&&QNOI[+$('qfnoi').value];if(!n){$('qfmsg').textContent='Chọn xã, phường trước.';return}
       try{localStorage.setItem('qnoi',n.khoa)}catch(e){}
       $('qfmsg').textContent='Đang tìm vị trí…';$('qfgo').disabled=true;
-      try{const c=[];for(const x of n.xas)for(const l of await olGoi('/map_layers',{tinh_id:'84',huyen_id:x.hid,xa_id:x.id,type:'dc',current:1,pageSize:200})){const p=olTamTo(l);if(p&&p[1]>7&&p[1]<24&&p[0]>100&&p[0]<112)c.push(p)}
+      try{const c=[];for(const l of (await Promise.all(n.xas.map(x=>olGoi('/map_layers',{tinh_id:'84',huyen_id:x.hid,xa_id:x.id,type:'dc',current:1,pageSize:200})))).flat()){const p=olTamTo(l);if(p&&p[1]>7&&p[1]<24&&p[0]>100&&p[0]<112)c.push(p)}
         if(!c.length){$('qfmsg').textContent='Nơi này chưa có tờ bản đồ nào để định vị.';return}
         const giua=k=>c.map(p=>p[k]).sort((a,b)=>a-b)[Math.floor(c.length/2)];
         $('qfmsg').textContent='';bayToi(giua(1),giua(0),0.32);baoNgan('Đã tới '+esc(n.ngan)+'. Bấm vào thửa để xem.');

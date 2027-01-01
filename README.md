@@ -61,6 +61,14 @@ Nút **🗺️ Lớp dự án quy hoạch** nạp hai lớp chồng (cần có m
 
 Cách gán toạ độ: lưới kinh vĩ độ in trên khung sơ đồ là toạ độ địa lý **VN-2000**; sơ đồ được nắn theo lưới đó (UTM 48, sai số nắn ~2 m trên bản vẽ) rồi đổi sang WGS84 cho KML. So với tim tuyến thiết kế đường hành lang ven biển, nét trên sơ đồ lệch khoảng 20–40 m — đây là giới hạn của sơ đồ tỷ lệ 1:100.000, không dùng để đo ranh thửa. Hai file này mở được cả trên Google Earth.
 
+## Bản v75 có gì mới
+
+- Bốn nút tìm nhanh: Tờ thửa, Địa danh (cũ / mới, khu vực Trà Vinh cũ), Toạ độ (nhận cả liên kết Google Maps, Guland), Vị trí tôi.
+- Gần đây & đã ghim: lưu trong trình duyệt của từng máy, không lưu tên chủ.
+- Chia sẻ thửa: liên kết dạng `#thua=vĩ độ,kinh độ,số thửa,số tờ`, không kèm tên chủ.
+- Thẻ thửa có phần «Chi tiết»: diện tích, chu vi, từng cạnh, toạ độ đỉnh VN-2000, chép tất cả.
+- Máy tính: thanh công cụ một hàng, phần còn lại trong «Thêm».
+
 ## Lưu ý riêng tư
 
 Repo công khai nghĩa là ai có đường dẫn đều xem được **mã nguồn công cụ**. Trong đó

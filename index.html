@@ -420,6 +420,73 @@ fieldset,.sheet,.cand,#sidebody>details{border-radius:var(--r)}
   #mobtab button{font-size:14px}
   #mobtab button.on{box-shadow:inset 0 3px 0 var(--moss);background:#f3f7f3}
 }
+/* ===== v75: nút tìm nhanh, gần đây / ghim, thẻ thửa hai mức, thanh công cụ một hàng ===== */
+.qnhanh{display:flex;gap:6px;margin-top:8px}
+.qnhanh button{flex:1 1 0;min-width:0;min-height:40px;padding:6px 4px;font-size:12.5px;font-weight:600;border:1px solid var(--rule);background:#fff;color:#16211c;
+  border-radius:20px;cursor:pointer;white-space:nowrap}
+.qnhanh button.on{background:var(--moss);border-color:var(--moss);color:#fff}
+#mtab{display:none}
+#qform{margin-top:8px;padding:10px;border:1px solid var(--rule);border-radius:var(--r);background:#f7f9f5;max-height:52dvh;overflow-y:auto}
+#qform.hide{display:none}
+#qform label{margin:8px 0 3px}#qform label:first-child{margin-top:0}
+#qform .go{margin-top:10px;padding:12px;font-size:15px}
+#qform .kieu{display:flex;gap:0;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;margin-bottom:6px}
+#qform .kieu button{flex:1;min-height:40px;border:0;background:#fff;font-size:13.5px;font-weight:600;color:#16211c;cursor:pointer}
+#qform .kieu button.on{background:#12283a;color:#fff}
+#qform .lk{border:0;background:none;color:#1d5fd0;font-size:13px;font-weight:600;padding:8px 0;min-height:36px;cursor:pointer;text-decoration:underline}
+#dgan.hide{display:none}#gandem{font-weight:400;color:var(--dim)}
+#gands{max-height:300px;overflow-y:auto}
+.ganh{display:flex;align-items:stretch;border-bottom:1px solid var(--rule)}
+.ganh button{border:0;background:none;cursor:pointer;color:#16211c;min-height:48px}
+.ganh .gmo{flex:1;min-width:0;text-align:left;padding:7px 4px;font-size:14px;line-height:1.35}
+.ganh .gmo small{display:block;color:var(--dim);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ganh .ggh{width:44px;font-size:20px;color:#8a6a10}.ganh .gxo{width:40px;font-size:18px;color:var(--dim)}
+#ganxoa{margin:8px 0 2px;padding:8px 12px;min-height:40px;font-size:13px;border:1px solid var(--rule);border-radius:9px;background:#fff;cursor:pointer}
+#mapchip #chiphang{flex:1 1 100%;min-width:0;max-width:100%;order:8;display:flex;gap:5px}
+#chipdc{min-width:0;max-width:100%}
+#brand .mlbadge{color:#fbeed0}
+#mapchip #chiphang button{flex:1 1 0;min-width:0;min-height:50px;padding:5px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:11.5px;font-weight:600;line-height:1.1;color:#16211c;background:#f1f4ee;border:1px solid var(--rule);border-radius:9px;white-space:nowrap}
+#mapchip #chiphang em{font-style:normal;font-size:17px;line-height:1}
+#mapchip #chiphang #chipdir{background:var(--moss);border-color:var(--moss);color:#fff}
+#mapchip #chiphang #chipgh[aria-pressed=true]{background:#fff3c9;border-color:#e2b100}
+#mapchip #chipx{min-width:40px;min-height:36px;font-size:22px}
+#chipdc{max-height:34dvh;overflow-y:auto;overscroll-behavior:contain;cursor:auto}
+#chipct .dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:5px 0;font-size:13px}
+#chipct .dl i{font-style:normal;color:var(--dim)}#chipct .dl b{font-family:inherit;text-align:right;font-variant-numeric:tabular-nums}
+#chipct table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;margin-top:4px}
+#chipct th{font-weight:600;color:var(--dim);text-align:right;padding:3px 4px;border-bottom:1px solid var(--rule)}
+#chipct td{text-align:right;padding:3px 4px;border-bottom:1px solid #edf0ea}
+#chipct th:first-child,#chipct td:first-child{text-align:center}
+#chipdc .luuy{color:var(--dim);font-size:12px;margin-top:4px}
+@media(min-width:901px){
+  #toolbar{position:relative;z-index:8;max-height:none;overflow:visible}
+  #toolbar>.mini{flex-wrap:nowrap}
+  #toolbar>.mini>button{white-space:nowrap;min-height:38px}
+  #mfit,#mzin,#mzout,#bfull{min-width:38px;font-size:17px!important;padding:4px 8px!important}
+  #tmore{margin-left:auto!important}
+  #toolbar>.mini>#tmore.on{background:var(--moss);border-color:var(--moss);color:#fff}
+  #tmenu{display:none;position:absolute;right:12px;top:calc(100% + 4px);width:min(620px,calc(100% - 24px));max-height:72vh;overflow-y:auto;
+    background:var(--field);border:1px solid var(--rule);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(22,33,28,.25)}
+  body.more #tmenu{display:block}
+  #tmenu #tools2{display:flex;flex-wrap:wrap;gap:6px}
+  #tmenu #tools2.mini button{flex:0 0 auto;padding:8px 12px;font-size:13px}
+  #tmenu #tools2.mini button.on{background:var(--moss);color:#fff}
+  #tmenu #basewrap{margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
+}
+@media(min-width:901px) and (max-width:1380px){#toolbar>.mini>#bnen{display:none}}   /* màn hẹp: đổi nguồn ảnh trong «Thêm» */
+@media(min-width:901px) and (max-width:1200px){#toolbar>.mini>#mranh{display:none}}
+@media(max-width:900px){
+  #mtab{display:flex;position:absolute;z-index:6;top:calc(62px + env(safe-area-inset-top));left:10px;right:66px;margin:0;gap:5px}
+  #mtab button{font-size:12.5px;box-shadow:0 1px 5px rgba(22,33,28,.22);border-color:transparent;padding:4px 2px}
+  body.full #mtab{display:none}
+  #pickbar{top:calc(110px + env(safe-area-inset-top))}
+  #toolbar #tmenu{display:none}
+  #mapfoot{max-height:60dvh;overflow-x:hidden}
+  #mapchip #chiphang button{white-space:normal;justify-content:flex-start;padding-top:7px}
+  #chipct th,#chipct td{padding:3px 2px}
+  #mapchip.on:not(.khoi)>span{flex:1 1 100%}
+}
 </style>
 </head>
 <body>
@@ -430,12 +497,19 @@ fieldset,.sheet,.cand,#sidebody>details{border-radius:var(--r)}
       <b>Tra cứu thửa đất</b>
       <span id="brandsub">chưa nạp tờ nào</span>
       <span class="mlbadge"><i>ML</i>design by 7410-Mạnh Lắm</span>
-      <small id="appver" style="color:#6d6a60;font-size:11px">v74 · 22/12/2026</small>
+      <small id="appver" style="color:#6d6a60;font-size:11px">v75 · 01/01/2027</small>
     </div>
     <div id="qbox">
       <input id="q" placeholder="Số thửa · 32: 459-470 · tên · toạ độ" spellcheck="false" autocomplete="off">
       <button id="qclr" class="hide" title="Xoá">×</button>
     </div>
+    <div class="qnhanh" id="qtab" role="group" aria-label="Cách tìm">
+      <button type="button" data-f="tt" aria-expanded="false">📄 Tờ thửa</button>
+      <button type="button" data-f="dd" aria-expanded="false">🏘 Địa danh</button>
+      <button type="button" data-f="td" aria-expanded="false">📐 Toạ độ</button>
+      <button type="button" data-f="gps">📍 Vị trí tôi</button>
+    </div>
+    <div id="qform" class="hide"></div>
     <div class="mini" id="qacts">
       <button id="ball">Chọn hết</button>
       <button id="bclear">Bỏ chọn</button>
@@ -445,6 +519,7 @@ fieldset,.sheet,.cand,#sidebody>details{border-radius:var(--r)}
   </div>
   <div id="sidebody">
     <div id="res"></div>
+    <details id="dgan" class="hide"><summary>🕘 Gần đây &amp; đã ghim <small id="gandem"></small></summary><div id="gands"></div></details>
     <details id="dol" open><summary>🔎 Tra cứu thửa từ Mạnh Lắm</summary>
       <button id="olhero">📍 Chọn thửa trên bản đồ — định vị ngay chỗ tôi đứng</button>
       <div class="row">
@@ -617,26 +692,27 @@ Nạp xong bấm <b>Lưu chỉ mục</b> để cất file .json vào Drive — l
   <div id="toolbar">
     <div class="mini">
       <button id="sfold">‹ Gập bảng</button>
-      <button id="bfull" title="Ẩn hết thanh công cụ, chỉ để bản đồ">⛶ Toàn màn hình</button>
-      <button id="mfit">Vừa màn hình</button>
-      <button id="mzin">Phóng to +</button>
-      <button id="mzout">Thu nhỏ −</button>
+      <button id="bfull" title="Toàn màn hình: ẩn hết thanh công cụ, chỉ để bản đồ" aria-label="Toàn màn hình">⛶</button>
+      <button id="mfit" title="Thu phóng vừa các thửa" aria-label="Vừa màn hình">⤢</button>
+      <button id="mzin" title="Phóng to" aria-label="Phóng to">+</button>
+      <button id="mzout" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
       <button id="bnen" title="Đổi nguồn ảnh nền">🛰 Nguồn ảnh</button>
-      <button id="bgps">📍 Vị trí của tôi</button>
+      <button id="bgps" aria-label="Vị trí của tôi">📍 Vị trí tôi</button>
       <button id="msheet" title="Tuỳ chọn bản đồ">⚙ Tuỳ chọn</button>
       <button id="mranh" class="on" title="Ẩn / hiện đường ranh thửa (tra cứu vẫn luôn dùng lớp ranh cho nhanh)">🧩 Ranh thửa</button>
-      <button id="tmore" class="hide">⋯ Thêm</button>
-      <span id="tools2">
+      <button id="mpick" title="Bấm một điểm trên bản đồ để tra thửa tại đó từ Mạnh Lắm">🎯 Tra tại điểm</button>
+      <button id="tmore" aria-expanded="false" aria-controls="tmenu" title="Công cụ khác, lớp nền, lớp quy hoạch">⋯ Thêm</button>
+    </div>
+    <div id="tmenu">
+      <span id="tools2" class="mini">
       <button id="mlab" class="on">Số thửa &amp; chủ</button>
       <button id="mdim">Kích thước cạnh</button>
       <button id="mgoto" class="on">Chỏ tới thửa</button>
-      <button id="mpick" title="Bấm một điểm trên bản đồ để tra thửa tại đó từ Mạnh Lắm">📍 Tra thửa tại điểm</button>
       <button id="mvung" title="Kéo một khung chữ nhật trên bản đồ để lấy toàn bộ thửa trong khung (tối đa 300 × 300 m)">▭ Khoanh vùng</button>
       <button id="mprint">Chọn vùng in</button>
       <button id="bwatch">Theo dõi liên tục</button>
       <button id="mtoggle" class="hide">Ẩn bản đồ</button>
       </span>
-    </div>
 <details id="basewrap"><summary>Lớp nền &amp; độ đậm</summary>
 <div class="row" style="margin-top:8px">
   <div style="flex:2 1 220px"><label for="bsel" style="margin-top:0">Lớp nền trực tuyến</label>
@@ -689,8 +765,12 @@ Nạp xong bấm <b>Lưu chỉ mục</b> để cất file .json vào Drive — l
   <p class="note" id="qhmsg" style="margin:4px 0 0"></p>
 </div>
 </details>
+    </div>
   </div>
-  <div id="mapwrap"><canvas id="map"></canvas><button id="mtim" type="button" aria-label="Tìm thửa theo số tờ, số thửa hoặc toạ độ">🔎 Tìm số thửa · toạ độ</button><div id="pickbar"><button id="pickx" title="Ẩn">×</button><span id="picktxt"></span></div>
+  <div id="mapwrap"><canvas id="map"></canvas><button id="mtim" type="button" aria-label="Tìm thửa theo số tờ, số thửa hoặc toạ độ">🔎 Tìm số thửa · toạ độ</button>
+    <div class="qnhanh" id="mtab" role="group" aria-label="Cách tìm">
+      <button type="button" data-f="tt">Tờ thửa</button><button type="button" data-f="dd">Địa danh</button><button type="button" data-f="td">Toạ độ</button><button type="button" data-f="gan">Gần đây</button>
+    </div><div id="pickbar"><button id="pickx" title="Ẩn">×</button><span id="picktxt"></span></div>
     <div id="glctl" class="hide" aria-label="Độ đậm lớp quy hoạch">
       <button id="glmin" title="Nhạt bớt lớp quy hoạch" aria-label="Nhạt bớt">−</button>
       <input type="range" id="glopa2" min="0" max="100" step="5" value="60" aria-label="Độ đậm lớp quy hoạch">
@@ -720,7 +800,9 @@ Nạp xong bấm <b>Lưu chỉ mục</b> để cất file .json vào Drive — l
   <div style="flex:1 1 100%"><button id="btam" title="Lấy toạ độ và địa chỉ ngay tâm màn hình bản đồ, không cần dán tay" style="width:100%;min-height:44px;padding:10px 8px;font-size:14px;border:0;background:#12283a;color:#fff;border-radius:6px;cursor:pointer;font-weight:700">⌖ Lấy vị trí ngay tâm màn hình</button></div>
 </div>
 <div id="gpsmsg"></div>
-<div id="mapchip"><b></b><button id="chiplui" class="cb cv" title="Thửa trước" aria-label="Thửa trước">‹</button><i id="chipdem"></i><button id="chiptoi" class="cb cv" title="Thửa kế" aria-label="Thửa kế">›</button><span></span><button id="chipdir" title="Mở Google Maps chỉ đường tới thửa này">🧭 Chỉ đường</button><button id="chipgon" class="cb cv" title="Thu gọn thẻ thửa" aria-label="Thu gọn thẻ thửa" aria-expanded="true">▾</button><button id="chipx" title="Bỏ chọn">×</button><div id="chipdc"><div id="chipxa"></div><div id="chipcu"></div><div class="chipto"><span id="chiptd"></span><button id="chipcp" class="cb" title="Chép toạ độ">📋 Chép</button><button id="chipqh" class="cb" title="Bật lớp quy hoạch tại đây">🗺 Quy hoạch</button><button id="chipgl" class="cb" title="Lấy thêm số tờ, số thửa, loại đất, diện tích ghi cho các thửa đang chọn (tối đa 10)">🔎 Bổ sung</button></div></div></div>
+<div id="mapchip"><b></b><button id="chiplui" class="cb cv" title="Thửa trước" aria-label="Thửa trước">‹</button><i id="chipdem"></i><button id="chiptoi" class="cb cv" title="Thửa kế" aria-label="Thửa kế">›</button><span></span><button id="chipx" title="Bỏ chọn" aria-label="Bỏ chọn thửa">×</button>
+<div id="chiphang"><button id="chipdir" title="Mở Google Maps chỉ đường tới thửa này"><em>🧭</em>Chỉ đường</button><button id="chipqh" title="Bật / tắt lớp quy hoạch tại đây"><em>🗺</em>Quy hoạch</button><button id="chipss" title="Gửi liên kết mở đúng thửa này (không kèm tên chủ)"><em>📤</em>Chia sẻ</button><button id="chipgh" title="Ghim thửa để mở lại nhanh" aria-pressed="false"><em>☆</em>Ghim</button><button id="chipgon" aria-expanded="false" aria-controls="chipdc"><em>▴</em>Chi tiết</button></div>
+<div id="chipdc"><div id="chipxa"></div><div id="chipcu"></div><div id="chipct"></div><div class="chipto"><span id="chiptd"></span><button id="chipcp" class="cb" title="Chép toạ độ">📋 Chép toạ độ</button></div><div class="chipto"><button id="chiphet" class="cb" title="Chép toàn bộ thông tin và toạ độ đỉnh">📋 Chép tất cả</button><button id="chipgl" class="cb" title="Lấy thêm số tờ, số thửa, loại đất, diện tích ghi cho các thửa đang chọn (tối đa 10)">🔎 Bổ sung</button></div></div></div>
 <div id="printbox" class="hide" style="border:1px solid var(--rule);border-radius:3px;padding:10px;margin-top:8px;background:#fff">
   <p class="note" id="pscale" style="margin:0 0 8px">Kéo một khung trên bản đồ để chọn vùng in.</p>
   <div class="row">
@@ -3000,11 +3082,12 @@ var gotoParcel=function(t,zoom){
   const pts=t.r||[t.c];
   let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;
   pts.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
-  VW.cx=(x0+x1)/2;VW.cy=(y0+y1)/2;
-  const {W,H}=cssSize();
-  const need=Math.min((W*0.55)/Math.max(x1-x0,2),(H*0.55)/Math.max(y1-y0,2));
-  if(zoom||VW.sc<need*0.25||VW.sc>need*6) VW.sc=Math.max(SCMIN,Math.min(80,need));
   FLASH={id:t.id,z:(FLASH&&FLASH.id===t.id)?FLASH.z:0};
+  chipThua();                                     // v75: dựng thẻ trước để biết thẻ cao bao nhiêu, đặt thửa vào phần bản đồ còn trống
+  const K=khungTrong();
+  const need=Math.min((K.w*0.72)/Math.max(x1-x0,2),(K.h*0.72)/Math.max(y1-y0,2));
+  if(zoom||VW.sc<need*0.25||VW.sc>need*6) VW.sc=Math.max(SCMIN,Math.min(80,need));
+  VW.cx=(x0+x1)/2-(K.x+K.w/2-K.W/2)/VW.sc;VW.cy=(y0+y1)/2+(K.y+K.h/2-K.H/2)/VW.sc;CHIPVUA=0;
   drawNext(t);
   drawMap();
   $('mapwrap').scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -3874,7 +3957,12 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.body.classList.contains('full'))toanMan(false);
 });
 
-$('tmore').onclick=()=>{document.body.classList.toggle('more');clearTimeout(window.__rz);window.__rz=setTimeout(drawMap,60)};
+/* v75: bảng «Thêm» trên máy tính — công cụ ít dùng + lớp nền, lớp quy hoạch; bấm ra ngoài hoặc Esc thì đóng */
+function tMenu(mo){document.body.classList.toggle('more',!!mo);$('tmore').classList.toggle('on',!!mo);$('tmore').setAttribute('aria-expanded',mo?'true':'false')}
+$('tmore').onclick=()=>tMenu(!document.body.classList.contains('more'));
+document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('more')&&!e.target.closest('#tmenu,#tmore'))tMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tMenu(false)});
+['mprint','mvung'].forEach(id=>$(id).addEventListener('click',()=>tMenu(false)));
 
 /* ===== Điện thoại: khay trượt và nút nổi ===== */
 function khay(mo){
@@ -3898,18 +3986,20 @@ $('sheetbg').onclick=()=>khay(false);
    trên điện thoại dồn vào khay trượt / cụm nút nổi. Giữ nguyên phần tử nên
    mọi trình xử lý sự kiện vẫn còn. */
 const CHO=[];
-['tools2','basewrap','locrow','printbox','bgps','msheet','mranh'].forEach(id=>{
+['tools2','basewrap','locrow','printbox','bgps','msheet','mranh','mpick'].forEach(id=>{
   const e=$(id); if(e)CHO.push({id,el:e,cha:e.parentNode,ke:e.nextSibling});
 });
 function dungKhay(){
   const dt=heptay(), th=$('sheetbody'), fb=$('fabbr');
   CHO.forEach(c=>{
-    const dich = !dt ? c.cha : (c.id==='bgps'||c.id==='msheet'||c.id==='mranh') ? fb : th;
+    const dich = !dt ? c.cha : (c.id==='bgps'||c.id==='msheet'||c.id==='mranh') ? fb : c.id==='mpick' ? $('tools2') : th;
     if(c.el.parentNode===dich)return;
     if(!dt)dich.insertBefore(c.el,c.ke&&c.ke.parentNode===dich?c.ke:null);
+    else if(c.id==='mpick')dich.insertBefore(c.el,$('mvung'));
     else dich.appendChild(c.el);
   });
-  if($('basewrap'))$('basewrap').open=!!dt;
+  if($('basewrap'))$('basewrap').open=true;   // v75: trên máy tính nằm trong bảng «Thêm» nên mở sẵn
+  tMenu(false);
   if(!dt)khay(false);
   mfNut();
 }
@@ -3921,7 +4011,7 @@ window.addEventListener('resize',()=>{
 });
 
 /* ===== Thẻ thửa đang chỏ tới ===== */
-let CHIPID=null;
+let CHIPID=null, CHIPVUA=0;                      // CHIPVUA: vừa đổi thửa / mở chi tiết → xem thẻ có che thửa không
 /* v66: nút ‹ › trên thẻ thửa — đi vòng qua các thửa ĐÃ CHỌN và các thửa TRÙNG SỐ với thửa đang xem (cùng tờ, cùng số);
    chỉ chuyển chỗ xem, không đổi danh sách đã chọn */
 let CHIPVK='';
@@ -3945,7 +4035,7 @@ function chipDi(d){
 function chipThua(){
   const id=FLASH?FLASH.id:null;
   chipNut();
-  if(id===CHIPID)return;
+  if(id===CHIPID)return chipTranh();
   CHIPID=id;
   const box=$('mapchip');
   if(!id){box.classList.remove('on');return}
@@ -3972,24 +4062,25 @@ function chipThua(){
   $('chipcp').dataset.td=td;$('chipcp').style.display=td?'':'none';
   $('chipdc').classList.toggle('an',khoi||(!moi&&!cuDc&&!td));
   $('chipgon').classList.toggle('an',$('chipdc').classList.contains('an'));   // v67: không có phần chi tiết thì không cần nút thu gọn
+  chipChiTiet(t);ganGhi(t,td);CHIPVUA=1;
   document.querySelectorAll('#gpsmsg .kothua').forEach(e=>e.remove());   // v64: đã có thửa thì câu «không nằm trong thửa nào» hết đúng
-  box.classList.add('on');
+  box.classList.add('on');chipTranh();
 }
 $('chipcp').onclick=e=>{e.stopPropagation();const td=e.currentTarget.dataset.td;if(!td)return;
-  const xong=()=>{e.target.textContent='✓ Đã chép';setTimeout(()=>{e.target.textContent='📋 Chép'},1500)};
+  const xong=()=>{$('chipcp').textContent='✓ Đã chép';setTimeout(()=>{$('chipcp').textContent='📋 Chép toạ độ'},1500)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(td).then(xong,()=>prompt('Chép toạ độ:',td));else prompt('Chép toạ độ:',td)};
-$('chipqh').onclick=e=>{e.stopPropagation();const c=$('glon');if(!c.checked){c.checked=true;c.onchange({target:c})}
-  pickBar('Đã bật lớp quy hoạch. Kéo thanh độ đậm bên trái bản đồ để xem rõ hơn.','ok');setTimeout(()=>{if($('picktxt').textContent.startsWith('Đã bật lớp quy hoạch'))$('pickbar').style.display='none'},5000)};
+$('chipqh').onclick=e=>{e.stopPropagation();const c=$('glon'),bat=!c.checked;c.checked=bat;c.onchange({target:c});
+  baoNgan(bat?'Đã bật lớp quy hoạch. Kéo thanh bên trái bản đồ để chỉnh độ đậm.':'Đã tắt lớp quy hoạch.')};
 $('chipgl').onclick=e=>{e.stopPropagation();glMoLay(FLASH&&FLASH.id)};   // v61: bổ sung thông tin từ nguồn 2 (thẻ mới + tiện ích tự chạy / dấu trang); v69: thửa đang xem đứng đầu
 /* v67: thu gọn / mở phần chi tiết của thẻ thửa — ▾ thu xuống, ▴ mở lên; nhớ trạng thái cho các lần chọn sau */
-function chipGon(g,nho){
+function chipGon(g,nho){                         // v75: mặc định thu gọn; «Chi tiết» mở phần diện tích, chu vi, cạnh, toạ độ đỉnh
   $('mapchip').classList.toggle('gon',g);
-  const b=$('chipgon'),t=g?'Mở chi tiết thửa (xã, toạ độ, quy hoạch)':'Thu gọn thẻ thửa';
-  b.textContent=g?'▴':'▾';b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-expanded',g?'false':'true');
-  if(nho){try{localStorage.setItem('chipgon',g?'1':'0')}catch(e){}}
+  const b=$('chipgon'),t=g?'Mở chi tiết thửa':'Thu gọn thẻ thửa';
+  b.innerHTML=g?'<em>▴</em>Chi tiết':'<em>▾</em>Thu gọn';b.title=t;b.setAttribute('aria-expanded',g?'false':'true');
+  if(nho){try{localStorage.setItem('chipct',g?'0':'1')}catch(e){}}
 }
-$('chipgon').onclick=e=>{e.stopPropagation();chipGon(!$('mapchip').classList.contains('gon'),true)};
-try{chipGon(localStorage.getItem('chipgon')==='1',false)}catch(e){chipGon(false,false)}
+$('chipgon').onclick=e=>{e.stopPropagation();chipGon(!$('mapchip').classList.contains('gon'),true);CHIPVUA=1;drawMap()};
+try{chipGon(localStorage.getItem('chipct')!=='1',false)}catch(e){chipGon(true,false)}
 $('chiplui').onclick=e=>{e.stopPropagation();chipDi(-1)};$('chiptoi').onclick=e=>{e.stopPropagation();chipDi(1)};
 $('chipx').onclick=()=>{
   if(FLASH){SEL.delete(FLASH.id);FLASH=null}
@@ -4031,7 +4122,7 @@ $('chipdir').onclick=e=>{
   a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
 };
 $('mapchip').onclick=e=>{
-  if(e.target.id==='chipx'||e.target.id==='chipdir'||e.target.closest('#chipdc .cb')||!FLASH)return;   // nút Chép / Quy hoạch / Nguồn 2 không kéo bản đồ
+  if(e.target.closest('#chipx,#chiphang,#chipdc')||!FLASH)return;   // nút Chép / Quy hoạch / Nguồn 2 không kéo bản đồ
   const t=allThua().find(x=>x.id===FLASH.id);
   if(t)gotoParcel(t,true);
 };
@@ -5412,7 +5503,7 @@ const MAYTHU=/^(127\.0\.0\.1|localhost):8737$/.test(location.host);
 /* v71 [LỖI 13/11]: mở thẳng file .html trên máy (file://) thì fetch('du-lieu/bo-ranh.json') hỏng → không bao giờ nhận bộ ranh mới / bộ chết,
    bản cũ giữ bộ đã bị nguồn xoá (vd. 2826 Trà Cú → 3173) nên mất ranh. Nay bản không chạy trên GitHub đọc kho thẳng từ GitHub Pages
    (cho mọi gốc gọi, kể cả gốc null của file://) và nhắc khi GitHub có bản mới hơn. */
-const APPSO=73, KHOGH='https://hocutien.github.io/Tracuu/', OGH=/(^|\.)hocutien\.github\.io$/.test(location.host)&&/^\/Tracuu\//i.test(location.pathname);
+const APPSO=+((($('appver')||{}).textContent||'').match(/v(\d+)/)||[0,75])[1], KHOGH='https://hocutien.github.io/Tracuu/', OGH=/(^|\.)hocutien\.github\.io$/.test(location.host)&&/^\/Tracuu\//i.test(location.pathname);
 const KHOGOC=OGH||MAYTHU?'':KHOGH;
 const VNTRAM=MAYTHU?location.origin+'/vn':OLTRAM.replace(/\/api$/,'/vn'), VNZ=16, VNLECH=[0.715,0.21], VNBOMAX=10, VNLE=0.15, VNLEBAM=0.25, VNSONG=6, VNOMAX=600;
 /* số bộ đã biết: thu ngày 08–09/10/2026 bằng cách nút dấu trang làm (địa chỉ ô mà trang .vn tải) tại 26 huyện / thành phố của tỉnh Vĩnh Long mới
@@ -5635,6 +5726,9 @@ function vnVe(x,W,H,vw,fs){
   const k=vw.sc,ox=W/2-vw.cx*k,oy=H/2+vw.cy*k,T=p=>[ox+p[0]*k,oy-p[1]*k];
   const wx0=vw.cx-W/2/k,wx1=vw.cx+W/2/k,wy0=vw.cy-H/2/k,wy1=vw.cy+H/2/k;
   const nhan=[];
+  /* v75: thửa đã có trong danh sách thì lớp thửa (paint) tự ghi số → lớp ranh không ghi lại */
+  const daCo=SHOWLAB?ringsHien().filter(t=>{const b=bbOf(t);return !(b[2]<wx0||b[0]>wx1||b[3]<wy0||b[1]>wy1)&&(b[2]-b[0])*k>34*fs&&(b[3]-b[1])*k>18*fs}):[];
+  const ghiRoi=f=>daCo.some(t=>{const b=bbOf(t),c=f.lc;return c[0]>=b[0]&&c[0]<=b[2]&&c[1]>=b[1]&&c[1]<=b[3]&&(t.s===f.so||!coSo(t))&&inPoly(c,t.r)});
   x.save();x.lineJoin='round';
   for(const o of os){
     x.save();x.beginPath();o.goc.forEach((p,i)=>{const s=T(p);i?x.lineTo(s[0],s[1]):x.moveTo(s[0],s[1])});x.closePath();x.clip();   // cắt theo mép ô: bỏ phần đệm
@@ -5644,7 +5738,7 @@ function vnVe(x,W,H,vw,fs){
       if(!VNR.on&&!laTo)continue;                               // đường ranh đang ẩn: chỉ vẽ phần tô vàng
       const Q=laTo?PT:P;if(laTo)coT=true;
       for(const r of f.rs){Q.moveTo(ox+r[0][0]*k,oy-r[0][1]*k);for(let i=1;i<r.length;i++)Q.lineTo(ox+r[i][0]*k,oy-r[i][1]*k);Q.closePath()}
-      if(SHOWLAB&&f.so&&(b[2]-b[0])*k>26*fs&&(b[3]-b[1])*k>14*fs)nhan.push({f,o})}
+      if(SHOWLAB&&f.so&&(b[2]-b[0])*k>26*fs&&(b[3]-b[1])*k>14*fs&&!ghiRoi(f))nhan.push({f,o})}
     x.lineWidth=1.6*fs;x.strokeStyle='rgba(255,255,255,.55)';x.stroke(P);
     x.lineWidth=0.9*fs;x.strokeStyle='#1d5fd0';x.stroke(P);
     if(coT){x.fillStyle='rgba(255,205,0,.22)';x.fill(PT,'evenodd');x.lineWidth=2.4*fs;x.strokeStyle='rgba(255,255,255,.7)';x.stroke(PT);x.lineWidth=1.4*fs;x.strokeStyle='#d99a00';x.stroke(PT)}
@@ -6993,6 +7087,230 @@ if($('dol').open)olNapTinh();                   // mục Mạnh Lắm mở sẵn
   drawMap();
 })();
 $('mtim').onclick=()=>{tab('side');const q=$('q');try{q.focus();q.select()}catch(e){}};
+/* ===== v75: tìm nhanh, gần đây / ghim, chia sẻ, chi tiết thửa ===== */
+function baoNgan(h,loai){                       // thông báo ngắn trên bản đồ, tự ẩn sau 5 giây
+  pickBar(h,loai||'ok');const t=$('picktxt').textContent;
+  setTimeout(()=>{if($('picktxt').textContent===t)$('pickbar').style.display='none'},5000);
+}
+/* phần bản đồ không bị ô tìm, cụm nút, thẻ thửa che: {x,y,w,h} trong khung W × H */
+function khungTrong(){
+  const {W,H}=cssSize(),dt=heptay(),c=$('mapchip'),cao=c.classList.contains('on')?c.offsetHeight:0;
+  const y=dt?112:12,x=10,w=Math.max(80,W-(dt?76:20)),h=Math.max(90,H-y-(cao?cao+22:12));
+  return {W,H,x,y,w,h};
+}
+/* thẻ thửa vừa hiện / vừa mở chi tiết mà che mất thửa → đẩy bản đồ lên vừa đủ */
+function chipTranh(){
+  if(!CHIPVUA||!VW||!FLASH)return;CHIPVUA=0;
+  const t=allThua().find(q=>q.id===FLASH.id);if(!t||!t.r)return;
+  const K=khungTrong(),b=bbOf(t),tren=W2S([b[0],b[3]])[1],duoi=W2S([b[0],b[1]])[1],day=K.y+K.h;
+  if(duoi<=day||tren>K.H||duoi<0)return;
+  const d=Math.min(duoi-day+8,Math.max(0,tren-K.y));if(d<4)return;
+  VW.cy-=d/VW.sc;drawMap();
+}
+/* ---- chi tiết thửa ---- */
+function soLieu(t){
+  const r=t.r||[],c=r.map((p,i)=>{const q=r[(i+1)%r.length];return {i:i+1,N:p[1],E:p[0],d:Math.hypot(q[0]-p[0],q[1]-p[1])}});
+  return {c,cv:c.reduce((s,q)=>s+q.d,0)};
+}
+function chipChiTiet(t){
+  const {c,cv}=soLieu(t),dong=[];
+  if(t.l)dong.push(['Loại đất ghi trên bản đồ',esc(t.l)]);
+  if(t.d)dong.push(['Diện tích ghi',fmt(t.d,1)+' m²']);
+  if(t.a)dong.push(['Diện tích theo ranh',fmt(t.a,1)+' m²']);
+  if(t.d&&t.a){const l=t.a-t.d;dong.push(['Chênh lệch',(l>0?'+':'')+fmt(l,1)+' m² ('+fmt(Math.abs(l)/t.d*100,1)+'%)'])}
+  if(c.length)dong.push(['Chu vi · số cạnh',fmt(cv,2)+' m · '+c.length]);
+  const L=LON0!=null?LON0:null;
+  $('chipct').innerHTML=`<div class="dl">${dong.map(d=>`<i>${d[0]}</i><b>${d[1]}</b>`).join('')}</div>`
+    +(c.length?`<table><thead><tr><th>Đỉnh</th><th>X (Bắc)</th><th>Y (Đông)</th><th>Cạnh (m)</th></tr></thead><tbody>${
+      c.map(q=>`<tr><td>${q.i}</td><td>${q.N.toFixed(2)}</td><td>${q.E.toFixed(2)}</td><td>${q.d.toFixed(2)}</td></tr>`).join('')}</tbody></table>
+      <div class="luuy">VN-2000${L!=null?', kinh tuyến trục '+dms(L):''}. Cạnh ghi từ đỉnh đó tới đỉnh kế. Số liệu để tra cứu, không thay cho đo đạc.</div>`:'');
+  ganNut();
+}
+const chipT=()=>FLASH?allThua().find(q=>q.id===FLASH.id):null;
+async function chep(txt,xong){
+  try{await navigator.clipboard.writeText(txt);baoNgan(xong)}
+  catch(e){prompt('Chép nội dung này:',txt)}
+}
+$('chiphet').onclick=e=>{e.stopPropagation();const t=chipT();if(!t)return;
+  const {c,cv}=soLieu(t),td=$('chipcp').dataset.td||'';
+  const ds=[`${nhanThua(t)}, ${nhanTo(t.to)}`,$('chipxa').textContent,$('chipcu').textContent,
+    t.l?'Loại đất ghi trên bản đồ: '+t.l:'',t.d?`Diện tích ghi: ${fmt(t.d,1)} m²`:'',t.a?`Diện tích theo ranh: ${fmt(t.a,1)} m²`:'',
+    c.length?`Chu vi: ${fmt(cv,2)} m`:'',td?'Toạ độ WGS-84: '+td:'',td?'Mở bản đồ: '+lienKet(t,td):'',
+    c.length?`\nToạ độ đỉnh VN-2000${LON0!=null?', KTT '+dms(LON0):''}\nĐỉnh\tX (Bắc)\tY (Đông)\tCạnh (m)\n`+c.map(q=>[q.i,q.N.toFixed(2),q.E.toFixed(2),q.d.toFixed(2)].join('\t')).join('\n'):''];
+  chep(ds.filter(Boolean).join('\n'),'Đã chép toàn bộ thông tin thửa.')};
+/* ---- chia sẻ: liên kết chỉ có toạ độ, số thửa, số tờ — không có tên chủ ---- */
+const toSach=to=>to&&to!=='tay'&&to!=='?'?String(to):'';
+function lienKet(t,td){
+  const goc=KHOGOC?KHOGH:location.origin+location.pathname;
+  return goc+'#thua='+[...td.split(',').map(v=>v.trim()),coSo(t)?t.s:'',toSach(t.to)].map(encodeURIComponent).join(',');
+}
+$('chipss').onclick=async e=>{e.stopPropagation();const t=chipT(),td=$('chipcp').dataset.td;if(!t||!td)return;
+  const url=lienKet(t,td),text=[nhanThua(t),toSach(t.to)&&'tờ '+t.to,(t.d||t.a)&&fmt(t.d||t.a,1)+' m²',$('chipxa').textContent].filter(Boolean).join(' · ');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){
+    try{await navigator.share({title:nhanThua(t),text,url});return}catch(x){if(x&&x.name==='AbortError')return}}
+  chep(text+'\n'+url,'Đã chép liên kết thửa. Dán vào Zalo để gửi.')};
+/* ---- mở một thửa theo toạ độ (từ liên kết hoặc danh sách gần đây) ---- */
+function bayToi(la,lo,sc){
+  if(!kttTheoViTri(la,lo))return null;
+  if(heptay())tab('map');
+  if($('mapwrap').classList.contains('off'))setMap(true);
+  if(!BASEKEY)datNen('esri',0);
+  const w=toVN(la,lo,LON0,K0||0.9999);
+  VW={cx:w[0],cy:w[1],sc};VWok=true;DAKHOP=true;drawMap();return w;
+}
+let MOLAN=0;
+async function moThua(x){                       // x: {la,lo,s,to}
+  const w=bayToi(x.la,x.lo,2.5);if(!w)return baoNgan('Toạ độ này nằm ngoài Việt Nam.','warn');
+  const lan=++MOLAN,tim=()=>{let b=null;for(const t of ringsAll())if(inPoly(w,t.r)&&(!b||t.a<b.a))b=t;return b};
+  let t=tim();
+  if(t){SEL.add(t.id);FLASH={id:t.id,z:1};CHIPID=null;drawResults()}
+  else{baoNgan('Đang mở thửa'+(x.s?' '+esc(x.s):'')+'…');OLTAM=true;
+    try{await traNhanh(w)}catch(e){}
+    if(lan!==MOLAN)return;t=tim()}
+  if(t){if(/^Đang mở thửa/.test($('picktxt').textContent))$('pickbar').style.display='none';
+    if(FLASH&&FLASH.id===t.id)gotoParcel(t,true)}
+  else baoNgan(`Chưa tải được ranh thửa${x.s?' '+esc(x.s):''}${x.to?' tờ '+esc(x.to):''}. Bản đồ đã tới đúng vị trí; thử lại khi có mạng.`,'warn');
+}
+function docLienKet(){
+  const m=location.hash.match(/^#thua=([^&]+)/);if(!m)return false;
+  const p=m[1].split(',').map(v=>{try{return decodeURIComponent(v)}catch(e){return ''}}),la=+p[0],lo=+p[1];
+  try{history.replaceState(history.state,'',location.href.split('#')[0])}catch(e){}
+  if(!(la>7&&la<24&&lo>100&&lo<112)){if(!VW)bayToi(9.9347,106.3453,0.06);baoNgan('Liên kết thửa không đúng.','warn');return false}
+  moThua({la,lo,s:(p[2]||'').slice(0,12),to:(p[3]||'').slice(0,12)});return true;
+}
+/* ---- gần đây & ghim: chỉ lưu trên máy này, không lưu tên chủ ---- */
+let GAN=[];const GANMAX=30;
+try{const g=JSON.parse(localStorage.getItem('ganday')||'[]');if(Array.isArray(g))GAN=g.filter(x=>x&&x.la>7&&x.la<24&&x.lo>100&&x.lo<112)}catch(e){}
+const ganLuu=()=>{try{localStorage.setItem('ganday',JSON.stringify(GAN))}catch(e){}};
+const ganCach=(a,b)=>Math.hypot((a.la-b.la)*110600,(a.lo-b.lo)*111320*Math.cos(a.la*Math.PI/180));
+const ganTim=q=>GAN.find(x=>{const d=ganCach(x,q);return d<2||(d<30&&x.s&&x.s===q.s&&x.to===q.to)});
+function ganMuc(t,td){
+  if(!t||!td||(t.khoi&&t.khoi.length))return null;
+  const [la,lo]=td.split(',').map(Number);
+  return {la,lo,s:coSo(t)?t.s:'',to:toSach(t.to),dt:t.d||t.a||0,l:t.l||'',dc:$('chipxa').textContent.split(' · ')[0]};
+}
+function ganGhi(t,td){
+  const q=ganMuc(t,td);if(!q)return;
+  const cu=ganTim(q);
+  if(cu){for(const k in q)if(q[k]!==''&&q[k]!==0)cu[k]=q[k];GAN.splice(GAN.indexOf(cu),1);GAN.unshift(cu)}
+  else GAN.unshift(q);
+  let n=0;GAN=GAN.filter(x=>x.ghim||++n<=GANMAX);
+  ganLuu();ganVe();
+}
+function ganNut(){
+  const t=chipT(),q=t&&ganMuc(t,$('chipcp').dataset.td),g=!!(q&&(ganTim(q)||{}).ghim),b=$('chipgh');
+  b.innerHTML=g?'<em>★</em>Đã ghim':'<em>☆</em>Ghim';b.setAttribute('aria-pressed',g?'true':'false');
+}
+$('chipgh').onclick=e=>{e.stopPropagation();const t=chipT(),q=ganMuc(t,$('chipcp').dataset.td);if(!q)return;
+  let x=ganTim(q);if(!x){x=q;GAN.unshift(x)}
+  x.ghim=!x.ghim;ganLuu();ganVe();ganNut();baoNgan(x.ghim?'Đã ghim. Mở lại ở mục Gần đây.':'Đã bỏ ghim.')};
+function ganVe(){
+  const ds=[...GAN.filter(x=>x.ghim),...GAN.filter(x=>!x.ghim)],ng=GAN.filter(x=>x.ghim).length;
+  $('dgan').classList.toggle('hide',!ds.length);
+  $('gandem').textContent=ds.length?`${ds.length} thửa${ng?' · ghim '+ng:''}`:'';
+  $('gands').innerHTML=ds.map((x,i)=>`<div class="ganh" data-i="${i}"><button type="button" class="ggh" aria-label="${x.ghim?'Bỏ ghim':'Ghim'}" title="${x.ghim?'Bỏ ghim':'Ghim'}">${x.ghim?'★':'☆'}</button>
+    <button type="button" class="gmo"><b>${x.s?'Thửa '+esc(x.s):'Thửa chưa rõ số'}</b>${x.to?' · tờ '+esc(x.to):''}${x.dt?' · '+fmt(x.dt,1)+' m²':''}${x.l?' · '+esc(x.l):''}<small>${esc(x.dc||x.la.toFixed(6)+', '+x.lo.toFixed(6))}</small></button>
+    <button type="button" class="gxo" aria-label="Xoá khỏi danh sách" title="Xoá khỏi danh sách">×</button></div>`).join('')
+    +(ds.length>ng?'<button type="button" id="ganxoa">Xoá lịch sử (giữ thửa đã ghim)</button>':'');
+  $('gands').querySelectorAll('.ganh').forEach(r=>{const x=ds[+r.dataset.i];
+    r.querySelector('.gmo').onclick=()=>moThua(x);
+    r.querySelector('.ggh').onclick=()=>{x.ghim=!x.ghim;ganLuu();ganVe();ganNut()};
+    r.querySelector('.gxo').onclick=()=>{GAN.splice(GAN.indexOf(x),1);ganLuu();ganVe();ganNut()}});
+  const z=$('ganxoa');if(z)z.onclick=()=>{GAN=GAN.filter(x=>x.ghim);ganLuu();ganVe();ganNut()};
+}
+ganVe();
+/* ---- bốn nút tìm nhanh ---- */
+let QMO='',QKIEU='cu',QNOI=[];
+try{QKIEU=localStorage.getItem('qkieu')==='moi'?'moi':'cu'}catch(e){}
+const qNhoDs=dm=>{                              // danh mục Trà Vinh cũ → danh sách nơi theo địa danh cũ / mới
+  const ten=c=>/^\d/.test(c.ten)?'Phường '+c.ten:c.ten;
+  if(QKIEU==='cu')return dm.map(c=>({nhom:c.huyen,nhan:ten(c),ngan:ten(c)+', '+c.huyen,khoa:'c'+c.id,xas:[c]}))
+    .sort((a,b)=>a.nhom.localeCompare(b.nhom,'vi')||SXS(a.nhan,b.nhan));
+  const m=new Map();
+  for(const c of dm){const k=xaMoi(ten(c)+', '+c.huyen+', Trà Vinh');if(!k)continue;const n=k.replace(/, tỉnh.*$/,'');if(!m.has(n))m.set(n,[]);m.get(n).push(c)}
+  return [...m].map(([n,cs])=>({nhom:'',nhan:n.charAt(0).toUpperCase()+n.slice(1)+' (gồm '+cs.map(ten).join(', ')+')',ngan:n,khoa:'m'+n,xas:cs}))
+    .sort((a,b)=>a.nhan.localeCompare(b.nhan,'vi'));
+};
+async function qNapNoi(dau){
+  const el=$('qfnoi');if(!el)return;
+  el.innerHTML=`<option value="">${dau}</option>`;
+  document.querySelectorAll('#qform .kieu button').forEach(b=>{b.classList.toggle('on',b.dataset.k===QKIEU);b.setAttribute('aria-pressed',b.dataset.k===QKIEU?'true':'false')});
+  try{QNOI=qNhoDs(await noiDanhMuc())}catch(e){$('qfmsg').textContent='Chưa tải được danh sách xã. Kiểm tra mạng rồi mở lại.';return}
+  if(!el.isConnected)return;
+  const nh=new Map();QNOI.forEach((n,i)=>{if(!nh.has(n.nhom))nh.set(n.nhom,[]);nh.get(n.nhom).push(`<option value="${i}">${esc(n.nhan)}</option>`)});
+  el.innerHTML=`<option value="">${dau}</option>`+[...nh].map(([g,o])=>g?`<optgroup label="${esc(g)}">${o.join('')}</optgroup>`:o.join('')).join('');
+  let k='';try{k=localStorage.getItem('qnoi')||''}catch(e){}
+  const i=QNOI.findIndex(n=>n.khoa===k);if(i>=0)el.value=String(i);
+}
+const QKIEUHTML='<div class="kieu" role="group" aria-label="Loại địa danh"><button type="button" data-k="cu">Địa danh cũ</button><button type="button" data-k="moi">Địa danh mới</button></div>';
+function qMo(f){
+  if(f==='gps'){if(heptay())tab('map');$('bgps').click();return}
+  if(f==='gan'){tab('side');if(!GAN.length)return baoGan();$('dgan').open=true;$('dgan').scrollIntoView({block:'start'});return}
+  const tuBanDo=heptay()&&document.body.classList.contains('tmap');
+  if(tuBanDo)tab('side');
+  QMO=QMO===f&&!tuBanDo?'':f;
+  document.querySelectorAll('#qtab button').forEach(b=>{b.classList.toggle('on',b.dataset.f===QMO);if(b.dataset.f!=='gps')b.setAttribute('aria-expanded',b.dataset.f===QMO?'true':'false')});
+  const F=$('qform');F.classList.toggle('hide',!QMO);if(!QMO){F.innerHTML='';return}
+  const khac='<button type="button" class="lk" id="qfkhac">Tỉnh khác: chọn tỉnh, huyện, xã, tờ</button>';
+  if(QMO==='tt'){
+    F.innerHTML=`<div class="row"><div style="flex:1 1 90px"><label for="qfso">Số thửa</label><input id="qfso" inputmode="numeric" autocomplete="off" placeholder="462"></div>
+      <div style="flex:1 1 90px"><label for="qfto">Số tờ</label><input id="qfto" autocomplete="off" placeholder="24"></div></div>
+      <label for="qfnoi">Xã, phường</label>${QKIEUHTML}<select id="qfnoi"></select>
+      <button type="button" class="go" id="qfgo">Tìm thửa</button><div class="note" id="qfmsg">Không nhớ số tờ thì để trống, tìm sẽ lâu hơn.</div>${khac}`;
+    qNapNoi('Quanh chỗ đang xem');
+    const go=()=>{const so=$('qfso').value.trim(),to=$('qfto').value.trim(),n=QNOI[+$('qfnoi').value],co=$('qfnoi').value!==''&&n;
+      const bao=m=>{$('qfmsg').textContent=m};
+      if(!/^\d{1,5}[a-zA-Z]?$/.test(so)){bao('Nhập số thửa, ví dụ 462.');$('qfso').focus();return}
+      if(to&&!/^\d{1,4}[a-zA-Z0-9]*$/.test(to)){bao('Số tờ chưa đúng, ví dụ 24.');$('qfto').focus();return}
+      if(!to&&!co){bao('Nhập số tờ hoặc chọn xã, phường.');return}
+      try{localStorage.setItem('qnoi',co?n.khoa:'')}catch(e){}
+      const raw=co?`${so}${to?' tờ '+to:''} ${n.ngan.replace(/[()]/g,'')}`:`${so} tờ ${to}`;
+      $('q').value=raw;$('qclr').classList.remove('hide');bao('');
+      if(co){clearTimeout(window.__trT);timNoiChay(raw,{xas:n.xas,ngan:n.ngan,nhan:n.nhan},0,[])}
+      else drawResults();
+      $('res').scrollIntoView({block:'nearest'})};
+    $('qfgo').onclick=go;F.querySelectorAll('input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')go()});
+    setTimeout(()=>{if($('qfso'))$('qfso').focus()},50);
+  }else if(QMO==='dd'){
+    F.innerHTML=`<label for="qfnoi">Xã, phường cần tới</label>${QKIEUHTML}<select id="qfnoi"></select>
+      <button type="button" class="go" id="qfgo">Tới nơi này</button><div class="note" id="qfmsg"></div>${khac}`;
+    qNapNoi('Chọn xã, phường');
+    $('qfgo').onclick=async()=>{const n=$('qfnoi').value!==''&&QNOI[+$('qfnoi').value];if(!n){$('qfmsg').textContent='Chọn xã, phường trước.';return}
+      try{localStorage.setItem('qnoi',n.khoa)}catch(e){}
+      $('qfmsg').textContent='Đang tìm vị trí…';$('qfgo').disabled=true;
+      try{const c=[];for(const x of n.xas)for(const l of await olGoi('/map_layers',{tinh_id:'84',huyen_id:x.hid,xa_id:x.id,type:'dc',current:1,pageSize:200})){const p=olTamTo(l);if(p&&p[1]>7&&p[1]<24&&p[0]>100&&p[0]<112)c.push(p)}
+        if(!c.length){$('qfmsg').textContent='Nơi này chưa có tờ bản đồ nào để định vị.';return}
+        const giua=k=>c.map(p=>p[k]).sort((a,b)=>a-b)[Math.floor(c.length/2)];
+        $('qfmsg').textContent='';bayToi(giua(1),giua(0),0.32);baoNgan('Đã tới '+esc(n.ngan)+'. Bấm vào thửa để xem.');
+      }catch(e){$('qfmsg').textContent='Chưa lấy được vị trí. Kiểm tra mạng rồi bấm lại.'}
+      finally{if($('qfgo'))$('qfgo').disabled=false}};
+  }else{
+    F.innerHTML=`<label for="qftd">Toạ độ hoặc liên kết Google Maps, Guland</label><input id="qftd" autocomplete="off" spellcheck="false" placeholder="9.640029, 106.490046">
+      <button type="button" class="go" id="qfgo">Tới vị trí</button><div class="note" id="qfmsg">Nhận cả VN-2000: X (Bắc), Y (Đông). Có nhiều góc ranh thì dùng mục «Quét bảng toạ độ từ ảnh» bên dưới.</div>`;
+    const go=()=>{const v=$('qftd').value.trim(),lk=tuLienKet(v);
+      if(/^https?:/i.test(v)&&!lk){$('qfmsg').textContent='Liên kết này không chứa toạ độ. Mở liên kết rồi chép cặp số toạ độ.';return}
+      const s=lk?lk.join(', '):v;
+      if((s.match(/\d+(?:[.,]\d+)?/g)||[]).length<2){$('qfmsg').textContent='Cần hai số, ví dụ 9.640029, 106.490046.';return}
+      $('mloc').value=s;if(!heptay())mfDat(true,false);$('bloc').click()};
+    $('qfgo').onclick=go;$('qftd').onkeydown=e=>{if(e.key==='Enter')go()};
+    setTimeout(()=>{if($('qftd'))$('qftd').focus()},50);
+  }
+  F.querySelectorAll('.kieu button').forEach(b=>b.onclick=()=>{QKIEU=b.dataset.k;try{localStorage.setItem('qkieu',QKIEU)}catch(e){}
+    qNapNoi(QMO==='tt'?'Quanh chỗ đang xem':'Chọn xã, phường')});
+  const k=$('qfkhac');if(k)k.onclick=()=>{$('dol').open=true;olNapTinh();$('dol').scrollIntoView({block:'start'})};
+}
+/* toạ độ trong liên kết: !3d..!4d.. (điểm ghim) → @vĩ,kinh → lat=&lng= / q= / destination= */
+function tuLienKet(v){
+  if(!/^https?:/i.test(v))return null;let s=v;try{s=decodeURIComponent(v)}catch(e){}
+  const so='(-?\\d{1,3}\\.\\d+)';
+  const m=s.match(new RegExp('!3d'+so+'!4d'+so))||s.match(new RegExp('[?&]lat='+so+'&(?:lng|lon)='+so))||s.match(new RegExp('[?&](?:q|query|ll|destination)='+so+',\\s*\\+?'+so))
+    ||s.match(new RegExp('#thua='+so+','+so))||s.match(new RegExp('@'+so+','+so));
+  return m?[m[1],m[2]]:null;
+}
+function baoGan(){$('found').textContent='Chưa có thửa nào xem gần đây. Bấm vào một thửa trên bản đồ là thửa đó được ghi lại ở đây.'}
+document.querySelectorAll('.qnhanh button').forEach(b=>b.onclick=()=>qMo(b.dataset.f));
+addEventListener('hashchange',docLienKet);
+setTimeout(docLienKet,300);
 </script>
 </body>
 </html>
